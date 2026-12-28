@@ -1,0 +1,64 @@
+:root {
+  color-scheme: light dark;
+
+  /* Surfaces and text */
+  --bg: #f5f8f5;
+  --surface: #ffffff;
+  --text: #17211b;
+  --text-muted: #55635a;
+  --line: #d5ded7;
+  --accent: #1f6b43;
+
+  /* One accent per topic. Always pair with a label or icon. */
+  --topic-business: #9a4b12;
+  --topic-mind: #6a3fa0;
+  --topic-world: #0f6379;
+  --topic-books: #a02c50;
+
+  /* Type */
+  --font-display: ui-serif, 'New York', Georgia, serif;
+  --font-body: -apple-system, system-ui, sans-serif;
+  --size-small: 0.8rem;
+  --size-body: max(17px, 1rem);
+  --size-title: 1.4rem;
+  --size-display: 2.4rem;
+
+  /* Space */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 40px;
+  --space-6: 64px;
+
+  --radius: 14px;
+  --tap: 44px;
+  --motion: 180ms;
+
+  /* iPhone safe areas */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #101713;
+    --surface: #1a231d;
+    --text: #edf3ee;
+    --text-muted: #a3b2a8;
+    --line: #2f3c33;
+    --accent: #7fcf9f;
+    --topic-business: #f0a36b;
+    --topic-mind: #c3a3ef;
+    --topic-world: #74c6dc;
+    --topic-books: #f293b0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion: 0ms;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "lib": ["ES2023", "WebWorker"], "types": ["workbox-precaching"] },
+  "include": ["src/sw.ts"],
+  "exclude": []
+}
