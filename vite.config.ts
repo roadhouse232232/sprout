@@ -62,5 +62,5 @@ export default defineConfig({
       },
     }),
   ],
-  test: { include: ['src/**/*.test.{ts,tsx}'] },
+  test: { include: ['{src,scripts}/**/*.test.{ts,tsx}'] },
 });

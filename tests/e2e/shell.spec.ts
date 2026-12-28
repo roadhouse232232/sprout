@@ -1,30 +1,18 @@
-import { mkdtemp, rm } from 'node:fs/promises';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
-import { devices, expect, type Page, test, webkit } from '@playwright/test';
+import { expect, type Page, test } from '@playwright/test';
 import { startPagesServer } from './pagesServer.ts';
+import { createPhone } from './phone.ts';
 
 let site: Awaited<ReturnType<typeof startPagesServer>>;
-let profile: string;
+let phone: Awaited<ReturnType<typeof createPhone>>;
 
 test.beforeEach(async () => {
   site = await startPagesServer();
-  profile = await mkdtemp(join(tmpdir(), 'sprout-e2e-'));
+  phone = await createPhone();
 });
 test.afterEach(async () => {
   await site.stop();
-  await rm(profile, { recursive: true, force: true });
+  await phone.remove();
 });
-
-/**
- * Opens a browser that stores data on disk, like a real phone. Playwright's default
- * private context loses cache contents on reload, so storage tests must use this.
- */
-async function openPhone() {
-  const { defaultBrowserType: _, ...phone } = devices['iPhone 13'];
-  const context = await webkit.launchPersistentContext(profile, phone);
-  return { page: context.pages()[0] ?? (await context.newPage()), close: () => context.close() };
-}
 
 const tabNames = ['Today', 'Learn', 'Review', 'Play'];
 
@@ -54,7 +42,7 @@ test('every tab opens and survives a refresh', async ({ page }) => {
 });
 
 test('opens with no server after the app is fully closed', async () => {
-  const firstLaunch = await openPhone();
+  const firstLaunch = await phone.open();
   await firstLaunch.page.goto(site.appUrl);
   expect(await waitForOfflineReady(firstLaunch.page)).toBe(site.appUrl);
   await firstLaunch.close();
@@ -62,7 +50,7 @@ test('opens with no server after the app is fully closed', async () => {
   await site.stop();
   await expect(fetch(site.appUrl)).rejects.toThrow();
 
-  const { page, close } = await openPhone();
+  const { page, close } = await phone.open();
   await page.goto(site.appUrl);
   for (const name of tabNames) {
     await page.getByRole('link', { name }).tap();
@@ -74,7 +62,7 @@ test('opens with no server after the app is fully closed', async () => {
 });
 
 test('cache cleanup leaves other apps alone', async () => {
-  const { page, close } = await openPhone();
+  const { page, close } = await phone.open();
   await page.goto(site.otherAppUrl);
   await page.evaluate(async () => {
     for (const name of ['dummy-cache', 'sprout-outdated']) {

@@ -117,3 +117,69 @@ h2 {
 .tab[aria-current='page'] svg {
   stroke-width: 2.3;
 }
+
+.line-icon {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+button {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.icon-button {
+  display: grid;
+  place-items: center;
+  width: var(--tap);
+  height: var(--tap);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+}
+.icon-button[aria-pressed='true'] {
+  color: var(--accent);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 50px;
+  padding: 8px 18px;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: var(--on-accent);
+  font: inherit;
+  font-weight: 650;
+}
+.button.quiet {
+  background: none;
+  color: var(--text);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.button:disabled {
+  color: var(--text-muted);
+  opacity: 0.5;
+}
+
+[data-topic='business'] {
+  --accent: var(--topic-business);
+}
+[data-topic='mind'] {
+  --accent: var(--topic-mind);
+}
+[data-topic='world'] {
+  --accent: var(--topic-world);
+}
+[data-topic='books'] {
+  --accent: var(--topic-books);
+}

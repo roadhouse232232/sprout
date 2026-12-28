@@ -1,0 +1,316 @@
+.diagram {
+  --tint: color-mix(in srgb, var(--accent) 12%, var(--bg));
+  width: 100%;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+.diagram strong {
+  font-weight: 650;
+}
+
+.diagram p {
+  color: var(--text-muted);
+}
+
+.diagram [data-waiting] {
+  visibility: hidden;
+}
+
+.badge {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.8em;
+  height: 1.8em;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.diagram .legend p {
+  color: var(--text);
+}
+
+/* Steps: a numbered path */
+.d-steps {
+  display: grid;
+}
+.step {
+  position: relative;
+  display: flex;
+  gap: 14px;
+  padding-bottom: 22px;
+}
+.step:last-child {
+  padding-bottom: 0;
+}
+.step:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  top: 1.8rem;
+  bottom: 2px;
+  left: calc(0.81rem - 1px);
+  width: 2px;
+  background: var(--line);
+}
+
+/* Cycle: a numbered ring with a key */
+.d-cycle {
+  display: grid;
+  gap: 10px;
+}
+.ring {
+  width: min(56%, 220px);
+  margin: 0 auto 10px;
+}
+.ring .arc {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 3;
+}
+.ring .head,
+.ring .dot {
+  fill: var(--accent);
+}
+.ring text {
+  fill: var(--on-accent);
+  font-size: 19px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+/* Compare: two panels */
+.d-compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.side {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  min-width: 0;
+  padding: 16px 14px;
+  border-top: 4px solid var(--line);
+  background: var(--surface);
+}
+.side:last-child {
+  border-color: var(--accent);
+  background: var(--tint);
+}
+
+/* 2 by 2 */
+.d-matrix2x2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.column,
+.row {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.column {
+  align-self: end;
+  text-align: center;
+}
+.row {
+  grid-column: 1 / -1;
+  margin-top: 6px;
+}
+.cell {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 84px;
+  padding: 10px;
+  background: var(--surface);
+  text-align: center;
+}
+
+/* Pyramid: widening blocks */
+.d-pyramid {
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+}
+.level {
+  display: grid;
+  place-items: center;
+  width: var(--width);
+  min-height: 56px;
+  padding: 8px 10px;
+  background: var(--tint);
+  text-align: center;
+  font-weight: 600;
+}
+.level:first-child {
+  border-radius: 28px 28px 0 0;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+/* Timeline */
+.event {
+  position: relative;
+  padding: 0 0 20px 26px;
+  border-left: 2px solid var(--line);
+  margin-left: 7px;
+}
+.event:last-child {
+  padding-bottom: 0;
+}
+.event::before {
+  content: '';
+  position: absolute;
+  top: 0.25em;
+  left: -8px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.event strong {
+  color: var(--accent);
+}
+
+/* Scale: numbered points on a line */
+.d-scale {
+  display: grid;
+  gap: 10px;
+}
+.track {
+  position: relative;
+  height: 1.8rem;
+  margin: 0 0.8rem;
+}
+.track::before {
+  content: '';
+  position: absolute;
+  inset: calc(50% - 3px) -0.8rem;
+  border-radius: 3px;
+  background: linear-gradient(to right, var(--line), var(--accent));
+}
+.track .badge {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--at) * 1%);
+  translate: -50% -50%;
+  outline: 3px solid var(--bg);
+  /* Fixed size, so neighbors never overlap when text is large. */
+  font-size: 15px;
+}
+.ends {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 8px;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+.ends span {
+  min-width: 0;
+}
+.ends span:last-child {
+  text-align: right;
+}
+
+/* Parts of a whole */
+.whole {
+  display: block;
+  padding: 14px;
+  background: var(--accent);
+  color: var(--on-accent);
+  text-align: center;
+}
+.branches {
+  margin-left: 18px;
+}
+.branch {
+  position: relative;
+  padding: 16px 0 0 26px;
+}
+.branch::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 16px;
+  height: calc(16px + 0.7em);
+  border: solid var(--line);
+  border-width: 0 0 2px 2px;
+}
+.branch:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 2px;
+  background: var(--line);
+}
+
+/* Bars */
+.d-bars {
+  display: grid;
+  gap: 18px;
+}
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 6px 14px;
+}
+/* A long value moves to its own line instead of squeezing the label. */
+.bar > span {
+  flex: 1 1 45%;
+  min-width: 0;
+}
+.bar strong {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 1;
+}
+.rail {
+  flex: 0 0 100%;
+  height: 16px;
+  background: var(--tint);
+}
+.rail div {
+  width: var(--width);
+  height: 100%;
+  background: var(--accent);
+}
+
+/* Spotlight */
+.d-spotlight {
+  display: grid;
+  justify-items: center;
+  gap: 20px;
+  text-align: center;
+}
+.d-spotlight svg {
+  width: 112px;
+  padding: 24px;
+  border-radius: 50%;
+  background: var(--tint);
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.d-spotlight strong {
+  max-width: 100%;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 1.2;
+}

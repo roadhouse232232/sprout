@@ -1,0 +1,12 @@
+.sample {
+  display: grid;
+  gap: 20px;
+  margin: 40px 0 72px;
+}
+.sample-icons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 20px;
+  fill: none;
+}

@@ -8,6 +8,11 @@
   --text-muted: #55635a;
   --line: #d5ded7;
   --accent: #1f6b43;
+  --on-accent: #ffffff;
+
+  /* Right and wrong. Always shown with an icon and words. */
+  --good: #1f6b43;
+  --bad: #a3271f;
 
   /* One accent per topic. Always pair with a label or icon. */
   --topic-business: #9a4b12;
@@ -50,6 +55,9 @@
     --text-muted: #a3b2a8;
     --line: #2f3c33;
     --accent: #7fcf9f;
+    --on-accent: #101713;
+    --good: #7fcf9f;
+    --bad: #ff9d92;
     --topic-business: #f0a36b;
     --topic-mind: #c3a3ef;
     --topic-world: #74c6dc;

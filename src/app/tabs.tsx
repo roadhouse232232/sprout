@@ -4,7 +4,7 @@ export interface Tab {
   path: string;
   label: string;
   /** Shown until the tab's own phase is built. */
-  empty: { title: string; text: string };
+  empty?: { title: string; text: string };
   icon: ReactNode;
 }
 
@@ -23,7 +23,6 @@ export const tabs: readonly Tab[] = [
   {
     path: '/learn',
     label: 'Learn',
-    empty: { title: 'No lessons yet', text: 'Lessons will be listed here by topic and course.' },
     icon: (
       <path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5Zm0 0V19.5" />
     ),

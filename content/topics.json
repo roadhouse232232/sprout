@@ -1,0 +1,6 @@
+[
+  { "id": "business", "title": "Business and marketing" },
+  { "id": "mind", "title": "Psychology and philosophy" },
+  { "id": "world", "title": "Science, history and general knowledge" },
+  { "id": "books", "title": "Book summaries" }
+]

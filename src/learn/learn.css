@@ -1,0 +1,118 @@
+.search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: var(--space-4);
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text-muted);
+}
+.search:focus-within {
+  outline: 3px solid var(--accent);
+}
+.search input {
+  flex: 1;
+  min-width: 0;
+  min-height: 48px;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  appearance: none;
+}
+.search input::placeholder {
+  color: var(--text-muted);
+}
+
+.rows {
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.rows li {
+  border-bottom: 1px solid var(--line);
+}
+.row-link {
+  display: grid;
+  gap: 4px;
+  padding: 16px 0;
+  color: inherit;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.row-title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.topic-link .row-title,
+.group .row-title {
+  color: var(--accent);
+}
+.row-note {
+  color: var(--text-muted);
+}
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.status[data-status='in-progress'],
+.status[data-status='done'] {
+  color: var(--text);
+  font-weight: 600;
+}
+.status .line-icon {
+  width: 1.1em;
+  height: 1.1em;
+  stroke-width: 2.6;
+}
+
+.saved-link {
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+  margin-top: var(--space-4);
+}
+
+.group {
+  margin-top: var(--space-5);
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: var(--tap);
+  margin: -20px 0 var(--space-2) -6px;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.saved-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--line);
+}
+.saved-card .hook,
+.saved-card .takeaway {
+  font-size: 1.4rem;
+}
+.saved-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+.saved-actions a {
+  padding: 11px 0;
+  color: var(--accent);
+}

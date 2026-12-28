@@ -1,0 +1,198 @@
+{
+  "schemaVersion": 1,
+  "id": "biz-anchoring-001",
+  "topic": "business",
+  "course": "Pricing basics",
+  "title": "Why the first number sticks",
+  "minutes": 3,
+  "tags": [
+    "pricing",
+    "bias",
+    "negotiation"
+  ],
+  "cards": [
+    {
+      "id": "c1",
+      "type": "hook",
+      "text": "A wheel of fortune stops on a random number. Could that number change your guess about something unrelated?"
+    },
+    {
+      "id": "c2",
+      "type": "example",
+      "title": "The wheel experiment",
+      "text": "In a 1974 paper, people watched a wheel land on a number. Was the share of African countries in the United Nations higher or lower than that? Then they gave their own guess."
+    },
+    {
+      "id": "c3",
+      "type": "diagram",
+      "template": "bars",
+      "title": "The wheel moved the middle guess",
+      "alt": "Bar chart of the middle guess in each group. People given the number 10 guessed 25 percent. People given 65 guessed 45 percent.",
+      "data": {
+        "suffix": "%",
+        "items": [
+          {
+            "label": "Wheel showed 10",
+            "value": 25
+          },
+          {
+            "label": "Wheel showed 65",
+            "value": 45
+          }
+        ]
+      }
+    },
+    {
+      "id": "c4",
+      "type": "idea",
+      "title": "This is anchoring",
+      "text": "The first number becomes your starting point. You adjust away from it, but usually not far enough. So your answer ends up pulled toward where you began."
+    },
+    {
+      "id": "c5",
+      "type": "question",
+      "questionId": "biz-anchoring-001-q1"
+    },
+    {
+      "id": "c6",
+      "type": "diagram",
+      "template": "steps",
+      "reveal": true,
+      "title": "How an anchor pulls",
+      "alt": "Three steps. A number appears, even an irrelevant one. You start from it. You adjust too little, so your answer stays near the start.",
+      "data": {
+        "items": [
+          {
+            "title": "A number appears",
+            "text": "It can be random or irrelevant."
+          },
+          {
+            "title": "You start from it",
+            "text": "It becomes your reference point."
+          },
+          {
+            "title": "You adjust too little",
+            "text": "Your answer stays near the start."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c7",
+      "type": "example",
+      "title": "From guesses to prices",
+      "text": "In a 2003 study, students were asked if they would buy items at a price made from the last two digits of their Social Security number. Then they named the most they would pay."
+    },
+    {
+      "id": "c8",
+      "type": "diagram",
+      "template": "compare",
+      "title": "Same keyboard, different offers",
+      "alt": "Students whose digits were in the lowest fifth offered 16 dollars on average for a cordless keyboard. Those in the highest fifth offered 56 dollars.",
+      "data": {
+        "left": {
+          "title": "Lowest digits",
+          "text": "Offered about $16 on average"
+        },
+        "right": {
+          "title": "Highest digits",
+          "text": "Offered about $56 on average"
+        }
+      }
+    },
+    {
+      "id": "c9",
+      "type": "idea",
+      "title": "The price effect is disputed",
+      "text": "A 2012 study repeated the price test and found very weak effects. A 2019 study did find the effect, but smaller than the original. Evidence is steadier for factual guesses."
+    },
+    {
+      "id": "c10",
+      "type": "question",
+      "questionId": "biz-anchoring-001-q2"
+    },
+    {
+      "id": "c11",
+      "type": "question",
+      "questionId": "biz-anchoring-001-q3"
+    },
+    {
+      "id": "c12",
+      "type": "recap",
+      "takeaway": "The first number you see can pull your judgment toward it, even when it means nothing.",
+      "action": "Before you check a price, write down what you would pay. You may still be swayed, but you can compare the two."
+    }
+  ],
+  "questions": [
+    {
+      "id": "biz-anchoring-001-q1",
+      "type": "single",
+      "prompt": "Two groups guess a suitcase’s weight. One is first asked if it is over 10 pounds, the other if it is over 80. What does anchoring predict?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The 80-pound group guesses higher on average"
+        },
+        {
+          "id": "b",
+          "text": "The 80-pound group guesses lower on average"
+        },
+        {
+          "id": "c",
+          "text": "Both groups guess about the same"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Each group starts from its own number and adjusts too little, so the higher anchor leaves guesses higher.",
+      "retired": false
+    },
+    {
+      "id": "biz-anchoring-001-q2",
+      "type": "truefalse",
+      "prompt": "Studies agree that random numbers strongly change what people will pay.",
+      "answer": false,
+      "explanation": "Results for prices are mixed. The original effect was large, a 2012 study found very little, and a 2019 study landed in between.",
+      "retired": false
+    },
+    {
+      "id": "biz-anchoring-001-q3",
+      "type": "single",
+      "prompt": "In the 2003 study, what served as the anchor for each student’s offer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Digits from their own Social Security number"
+        },
+        {
+          "id": "b",
+          "text": "The item’s normal store price"
+        },
+        {
+          "id": "c",
+          "text": "The highest offer from a classmate"
+        }
+      ],
+      "answer": "a",
+      "explanation": "The digits had nothing to do with the items, yet students with higher digits offered more.",
+      "retired": false
+    }
+  ],
+  "sources": [
+    {
+      "title": "Tversky and Kahneman (1974), Judgment under Uncertainty: Heuristics and Biases",
+      "url": "https://sites.stat.washington.edu/peter/498.Sp16/Tversky.pdf"
+    },
+    {
+      "title": "Ariely, Loewenstein and Prelec (2003), Coherent Arbitrariness",
+      "url": "https://www.cmu.edu/dietrich/sds/docs/loewenstein/CoherentArbit.pdf"
+    },
+    {
+      "title": "Fudenberg, Levine and Maniadis (2012), On the Robustness of Anchoring Effects in WTP and WTA Experiments",
+      "url": "https://economics.mit.edu/research/publications/robustness-anchoring-effects-wtp-and-wta-experiments"
+    },
+    {
+      "title": "Yoon, Fong and Dimoka (2019), The Robustness of Anchoring Effects on Preferential Judgments",
+      "url": "https://journal.sjdm.org/19/190426/jdm190426.html"
+    }
+  ]
+}
