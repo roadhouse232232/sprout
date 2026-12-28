@@ -69,11 +69,19 @@ function checkLesson(lesson: Lesson, path: string, topicIds: string[]): string[]
     if (!new RegExp(`^${lesson.id}-q\\d+$`).test(question.id)) {
       problems.push(`question ID "${question.id}" must look like "${lesson.id}-q1"`);
     }
-    if (question.type === 'single') {
-      const ids = question.options.map((option) => option.id);
-      if (!ids.includes(question.answer)) problems.push(`"${question.id}" has an answer that is not an option`);
-      for (const id of duplicates(ids)) problems.push(`"${question.id}" has two options with ID "${id}"`);
-      const texts = question.options.map((option) => option.text.trim().toLowerCase());
+    const parts =
+      question.type === 'single' ? question.options.map(({ id, text }) => ({ id, texts: [text] }))
+      : question.type === 'order' ? question.items.map(({ id, text }) => ({ id, texts: [text] }))
+      : question.type === 'match' ? question.pairs.map(({ id, left, right }) => ({ id, texts: [left, right] }))
+      : [];
+    const ids = parts.map((part) => part.id);
+    if (question.type === 'single' && !ids.includes(question.answer)) {
+      problems.push(`"${question.id}" has an answer that is not an option`);
+    }
+    for (const id of duplicates(ids)) problems.push(`"${question.id}" uses ID "${id}" twice`);
+    // Two identical texts would make a right answer look wrong.
+    for (const column of [0, 1]) {
+      const texts = parts.flatMap((part) => part.texts[column]?.trim().toLowerCase() ?? []);
       if (duplicates(texts).length) problems.push(`"${question.id}" repeats an option`);
     }
   }

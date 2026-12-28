@@ -17,6 +17,10 @@ test.afterEach(async () => {
 const tabNames = ['Today', 'Learn', 'Review', 'Play'];
 
 async function waitForOfflineReady(page: Page) {
+  // Fails fast with a clear message if setup never starts.
+  await expect
+    .poll(() => page.evaluate(async () => !!(await navigator.serviceWorker.getRegistration())), { message: 'offline setup never started' })
+    .toBe(true);
   return page.evaluate(async () => {
     const registration = await navigator.serviceWorker.ready;
     const worker = registration.active!;

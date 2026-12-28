@@ -1,4 +1,5 @@
 import { db } from './db';
+import { addMissingReviewCards } from './review';
 
 /** Remembers the place in a lesson. A finished lesson stays finished when reread. */
 export function savePlace(lessonId: string, cardId: string): Promise<void> {
@@ -14,8 +15,12 @@ export function savePlace(lessonId: string, cardId: string): Promise<void> {
   });
 }
 
-export function finishLesson(lessonId: string, cardId: string): Promise<void> {
-  return db.transaction('rw', db.lessonProgress, async () => {
+/**
+ * Marks a lesson done, then adds its questions to review. If the second part is
+ * interrupted, opening the Review tab completes it.
+ */
+export async function finishLesson(lessonId: string, cardId: string): Promise<void> {
+  await db.transaction('rw', db.lessonProgress, async () => {
     const existing = await db.lessonProgress.get(lessonId);
     const now = Date.now();
     await db.lessonProgress.put({
@@ -26,6 +31,7 @@ export function finishLesson(lessonId: string, cardId: string): Promise<void> {
       completedAt: existing?.completedAt ?? now,
     });
   });
+  await addMissingReviewCards();
 }
 
 export function toggleSaved(lessonId: string, cardId: string): Promise<void> {

@@ -2,7 +2,8 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { samples } from '../src/diagrams/samples.ts';
 import { diagramCard, LIMITS } from '../src/diagrams/schema.ts';
-import type { Lesson } from '../src/lessons/schema.ts';
+import { questionSamples } from '../src/dev/questionSamples.ts';
+import { lessonSchema, type Lesson } from '../src/lessons/schema.ts';
 import { lessonIds, validateContent } from './validate.ts';
 
 const read = (path: string) => JSON.parse(readFileSync(new URL(`../content/${path}`, import.meta.url), 'utf8'));
@@ -65,7 +66,32 @@ describe('validateContent', () => {
   });
 });
 
+describe('order and match questions', () => {
+  const id = 'biz-anchoring-001-q2';
+  const order = { id, type: 'order', prompt: 'Sort', explanation: 'Why', retired: false, items: ['a', 'b', 'c'].map((x) => ({ id: x, text: `Item ${x}` })) };
+  const match = { id, type: 'match', prompt: 'Pair', explanation: 'Why', retired: false, pairs: ['a', 'b', 'c'].map((x) => ({ id: x, left: `L ${x}`, right: `R ${x}` })) };
+  const using = (question: any, change: (q: any) => void = () => {}) =>
+    check((l) => {
+      l.questions[1] = structuredClone(question);
+      change(l.questions[1]);
+    });
+  it('accepts good ones', () => {
+    expect(using(order)).toBe('');
+    expect(using(match)).toBe('');
+  });
+  it('rejects repeated items, repeated matches, repeated IDs and too few items', () => {
+    expect(using(order, (q) => (q.items[1].text = 'item A'))).toContain('repeats an option');
+    expect(using(match, (q) => (q.pairs[1].right = 'R a'))).toContain('repeats an option');
+    expect(using(match, (q) => (q.pairs[1].id = 'a'))).toContain('uses ID "a" twice');
+    expect(using(order, (q) => (q.items.length = 2))).toContain('items');
+  });
+});
+
 describe('gallery samples', () => {
+  it('question samples fit the format', () => {
+    const questions = questionSamples.map((question, i) => ({ ...question, id: `biz-x-001-q${i}` }));
+    expect(lessonSchema.shape.questions.safeParse(questions).error).toBeUndefined();
+  });
   it.each(Object.entries(samples))('%s samples fit the format', (_, pair) => {
     for (const card of pair) expect(diagramCard.safeParse(card).error).toBeUndefined();
   });

@@ -1,7 +1,21 @@
+import { useState } from 'react';
 import { Diagram } from '../diagrams/Diagram';
 import { icons } from '../diagrams/icons';
 import { samples } from '../diagrams/samples';
+import { type Answer, QuestionView } from '../lessons/questions/QuestionView';
+import type { Question } from '../lessons/schema';
+import '../lessons/lessons.css';
 import './gallery.css';
+import { questionSamples } from './questionSamples';
+
+function SampleQuestion({ question }: { question: Question }) {
+  const [answer, setAnswer] = useState<Answer>();
+  return (
+    <section className="card sample-question" data-topic="world" aria-label={question.id}>
+      <QuestionView question={question} answer={answer} onAnswer={setAnswer} />
+    </section>
+  );
+}
 
 /** Development only. The production build leaves this page out. */
 export default function Gallery() {
@@ -15,6 +29,9 @@ export default function Gallery() {
           <h2>{name}: longest</h2>
           <Diagram card={long} />
         </section>
+      ))}
+      {questionSamples.map((question) => (
+        <SampleQuestion key={question.id} question={question} />
       ))}
       <h2>Icons</h2>
       <div className="sample-icons">

@@ -1,6 +1,7 @@
 import { useLiveQuery } from 'dexie-react-hooks';
-import { type MouseEvent, useEffect, useRef, useState } from 'react';
+import { type MouseEvent, useEffect, useState } from 'react';
 import { Navigate, useLocation, useNavigate, useParams, useSearchParams } from 'react-router';
+import { FullScreen } from '../app/FullScreen';
 import { Icon } from '../app/icons';
 import { APP_NAME } from '../config';
 import { db } from '../db/db';
@@ -8,9 +9,8 @@ import { finishLesson, savePlace, toggleSaved } from '../db/lessons';
 import { partCount } from '../diagrams/Diagram';
 import { CardView } from './CardView';
 import { findLesson } from './library';
-import { QuestionView } from './QuestionView';
+import { type Answer, QuestionView } from './questions/QuestionView';
 import type { Card, Lesson } from './schema';
-import './lessons.css';
 
 export function LessonPage() {
   const lesson = findLesson(useParams().lessonId);
@@ -49,9 +49,8 @@ function Player({ lesson, start }: { lesson: Lesson; start: number }) {
   const from = (useLocation().state as { from?: string } | null)?.from;
   const [index, setIndex] = useState(start);
   const [shown, setShown] = useState(() => firstPart(lesson.cards[start]!));
-  const [answers, setAnswers] = useState<Record<string, string>>({});
+  const [answers, setAnswers] = useState<Record<string, Answer>>({});
   const [saveFailed, setSaveFailed] = useState(false);
-  const stage = useRef<HTMLDivElement>(null);
 
   const card = lesson.cards[index]!;
   const question = card.type === 'question' ? lesson.questions.find((q) => q.id === card.questionId) : undefined;
@@ -86,13 +85,7 @@ function Player({ lesson, start }: { lesson: Lesson; start: number }) {
     document.title = `${lesson.title} · ${APP_NAME}`;
   }, [lesson]);
 
-  // Start each card at the top, and move VoiceOver to it.
-  useEffect(() => {
-    stage.current?.scrollTo(0, 0);
-    stage.current?.focus({ preventScroll: true });
-  }, [index]);
-
-  // Questions and the last card need a deliberate button press, so taps do nothing there.
+  // Questions need a deliberate button press, so taps beside the answers do nothing.
   const tapToMove = card.type !== 'question';
   function onStageClick(event: MouseEvent<HTMLDivElement>) {
     if (!tapToMove || (event.target as Element).closest('a, button, summary')) return;
@@ -103,25 +96,16 @@ function Player({ lesson, start }: { lesson: Lesson; start: number }) {
   }
 
   return (
-    <main className="player" data-topic={lesson.topic}>
-      <header>
-        <button type="button" className="icon-button" onClick={close} aria-label="Close lesson">
-          <Icon name="close" />
-        </button>
-        <div
-          className="progress"
-          role="progressbar"
-          aria-label="Lesson progress"
-          aria-valuemin={1}
-          aria-valuemax={lesson.cards.length}
-          aria-valuenow={index + 1}
-          aria-valuetext={`Card ${index + 1} of ${lesson.cards.length}`}
-        >
-          <div style={{ width: `${(100 * (index + 1)) / lesson.cards.length}%` }} />
-        </div>
-        {card.type === 'question' ? (
-          <span className="icon-button" />
-        ) : (
+    <FullScreen
+      label={`Card ${index + 1} of ${lesson.cards.length}`}
+      topic={lesson.topic}
+      done={index + 1}
+      total={lesson.cards.length}
+      onClose={close}
+      closeLabel="Close lesson"
+      onStageClick={onStageClick}
+      action={
+        card.type !== 'question' && (
           <button
             type="button"
             className="icon-button"
@@ -131,62 +115,51 @@ function Player({ lesson, start }: { lesson: Lesson; start: number }) {
           >
             <Icon name="save" filled={saved} />
           </button>
-        )}
-      </header>
-
-      <div
-        ref={stage}
-        className="stage"
-        tabIndex={-1}
-        role="group"
-        aria-label={`Card ${index + 1} of ${lesson.cards.length}`}
-        onClick={onStageClick}
-      >
-        <article key={card.id} className="card">
-          {card.type !== 'question' ? (
-            <CardView card={card} shown={shown} />
+        )
+      }
+      footer={
+        <>
+          {saveFailed && <p role="alert">Your progress couldn’t be saved on this phone.</p>}
+          <button type="button" className="button quiet" onClick={goBack} disabled={index === 0}>
+            <Icon name="back" /> Back
+          </button>
+          {isLast ? (
+            <button type="button" className="button" onClick={() => void finish()}>
+              <Icon name="check" /> Finish
+            </button>
           ) : (
-            question && (
-              <QuestionView
-                question={question}
-                picked={answers[question.id]}
-                onPick={(key) => setAnswers({ ...answers, [question.id]: key })}
-              />
-            )
+            <button type="button" className="button" onClick={goNext}>
+              {question && !answers[question.id] ? 'Skip' : hasMoreParts ? 'Show more' : 'Next'} <Icon name="next" />
+            </button>
           )}
-          {isLast && (
-            <details className="sources">
-              <summary>Sources</summary>
-              <ul>
-                {lesson.sources.map((source) => (
-                  <li key={source.url}>
-                    <a href={source.url} target="_blank" rel="noreferrer">
-                      {source.title}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </details>
-          )}
-        </article>
-      </div>
-
-      <footer>
-        {saveFailed && <p role="alert">Your place couldn’t be saved on this phone.</p>}
-        <button type="button" className="button quiet" onClick={goBack} disabled={index === 0}>
-          <Icon name="back" /> Back
-        </button>
-        {isLast ? (
-          <button type="button" className="button" onClick={() => void finish()}>
-            <Icon name="check" /> Finish
-          </button>
-        ) : (
-          <button type="button" className="button" onClick={goNext}>
-            {question && answers[question.id] === undefined ? 'Skip' : hasMoreParts ? 'Show more' : 'Next'}{' '}
-            <Icon name="next" />
-          </button>
-        )}
-      </footer>
-    </main>
+        </>
+      }
+    >
+      {card.type !== 'question' ? (
+        <CardView card={card} shown={shown} />
+      ) : (
+        question && (
+          <QuestionView
+            question={question}
+            answer={answers[question.id]}
+            onAnswer={(answer) => setAnswers({ ...answers, [question.id]: answer })}
+          />
+        )
+      )}
+      {isLast && (
+        <details className="sources">
+          <summary>Sources</summary>
+          <ul>
+            {lesson.sources.map((source) => (
+              <li key={source.url}>
+                <a href={source.url} target="_blank" rel="noreferrer">
+                  {source.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
+    </FullScreen>
   );
 }

@@ -35,7 +35,6 @@ const questionBase = {
 };
 const option = z.strictObject({ id: optionId, text: words(14) });
 
-/** Phase 2 adds `order` and `match`. */
 const question = z.discriminatedUnion('type', [
   z.strictObject({
     ...questionBase,
@@ -44,6 +43,17 @@ const question = z.discriminatedUnion('type', [
     answer: z.string(),
   }),
   z.strictObject({ ...questionBase, type: z.literal('truefalse'), answer: z.boolean() }),
+  z.strictObject({
+    ...questionBase,
+    type: z.literal('order'),
+    /** Written in the right order. The app mixes them up. */
+    items: z.array(z.strictObject({ id: optionId, text: words(10) })).min(3).max(5),
+  }),
+  z.strictObject({
+    ...questionBase,
+    type: z.literal('match'),
+    pairs: z.array(z.strictObject({ id: optionId, left: words(8), right: words(10) })).min(3).max(4),
+  }),
 ]);
 
 export const lessonSchema = z.strictObject({
@@ -69,3 +79,4 @@ export type Lesson = z.infer<typeof lessonSchema>;
 export type Card = Lesson['cards'][number];
 export type Question = Lesson['questions'][number];
 export type Topic = z.infer<typeof topicsSchema>[number];
+export type QuestionOf<T extends Question['type']> = Extract<Question, { type: T }>;

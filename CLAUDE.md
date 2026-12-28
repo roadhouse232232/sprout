@@ -3,7 +3,7 @@
 Single-user learning app for the iPhone Home Screen. `BUILD_PLAN.md` is the full plan.
 Build only the current phase, then stop for the owner's check on the phone.
 
-**Current phase: 1 (lesson player), waiting for the owner to approve the look and lesson style.**
+**Current phase: 2 (quizzes and review), waiting for the owner's phone check.**
 
 ## Commands
 
@@ -30,13 +30,15 @@ On the owner's Mac, Node is in `~/.local/node/bin` and is not on the PATH. Start
 - `src/db/`: Dexie database `sprout-db`. Never edit a shipped version; add a new one
 - `src/lessons/`: lesson format (`schema.ts`), player and card types
 - `src/diagrams/`: the ten templates, their text limits (`schema.ts`) and gallery samples
+- `src/lessons/questions/`: the four question types
+- `src/review/`: local dates (`day.ts`), the `ts-fsrs` wrapper (`schedule.ts`), daily plan (`queue.ts`), Review tab and session
 - `src/learn/`: Learn tab, topic pages and saved cards
 - `src/dev/`: the gallery, left out of production builds
 - `src/styles/`: `tokens.css` for design tokens, `base.css` for the rest
 - `tests/e2e/`: Playwright tests, with a small server that behaves like GitHub Pages
-- `tests/gallery/`: layout checks for every diagram at three text sizes
+- `tests/gallery/`: layout checks for diagrams and question types at three text sizes
 - `scripts/`: lesson validator and icon maker
-- Later phases add `src/review/` and `src/games/`
+- A later phase adds `src/games/`
 
 ## Rules that must not break
 
@@ -63,6 +65,9 @@ Also: do not copy names, artwork, text, game designs or layouts from Imprint, Im
 ## Decisions made while building
 
 - Diagram shapes are SVG and CSS, but their words are ordinary text. SVG text cannot wrap or grow with the iPhone text size.
-- Lessons can use `single` and `truefalse` questions. Phase 2 adds `order` and `match` to the schema and the player.
-- Lesson answers are not stored yet. Phase 2 adds review.
+- Review counts whole local days, stored as text like `2027-03-14`. Do not store due times: clock changes and time zones would shift them.
+- The FSRS model version is fixed at `FSRS-7`. Saved states do not work with another version.
+- `ts-fsrs` loads its model in a separate file. Never use top-level `await` for it: that delays startup and once stopped offline setup. Call `loadSchedule()` before a database transaction, never inside one.
+- Questions are first due on the day the lesson is finished. Answers inside a lesson do not count toward the schedule.
+- The daily limit is the `reviewLimit` setting, 20 if unset. Phase 6 adds the control.
 - Card IDs are used by saved cards and saved places. Do not reuse or renumber them in a published lesson.

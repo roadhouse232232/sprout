@@ -3,6 +3,8 @@ import { Navigate, NavLink, Outlet, Route, Routes } from 'react-router';
 import { APP_NAME } from '../config';
 import { LearnHome, SavedPage, TopicPage } from '../learn/LearnPages';
 import { LessonPage } from '../lessons/LessonPlayer';
+import { ReviewPage } from '../review/ReviewPage';
+import { ReviewSession } from '../review/ReviewSession';
 import { type Tab, tabs } from './tabs';
 
 // The production build drops this branch, so the gallery never ships.
@@ -12,7 +14,9 @@ export function App() {
   return (
     <Routes>
       <Route path="/lesson/:lessonId" element={<LessonPage />} />
+      <Route path="/review/session" element={<ReviewSession />} />
       <Route element={<WithTabBar />}>
+        <Route path="/review" element={<ReviewPage />} />
         <Route path="/learn" element={<LearnHome />} />
         <Route path="/learn/topic/:topicId" element={<TopicPage />} />
         <Route path="/learn/saved" element={<SavedPage />} />

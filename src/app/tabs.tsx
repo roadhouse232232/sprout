@@ -30,7 +30,6 @@ export const tabs: readonly Tab[] = [
   {
     path: '/review',
     label: 'Review',
-    empty: { title: 'Nothing to review', text: 'Questions from finished lessons will come back here.' },
     icon: <path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3L19.5 9M19.5 4.5V9H15" />,
   },
   {

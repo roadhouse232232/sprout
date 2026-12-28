@@ -1,5 +1,5 @@
 import topicList from '../../content/topics.json';
-import type { Lesson, Topic } from './schema';
+import type { Lesson, Question, Topic } from './schema';
 
 // Lessons are part of the app's own files, so every one of them works offline.
 // `npm run build` validates them first, so they are trusted here.
@@ -27,3 +27,13 @@ export function groupByCourse(list: readonly Lesson[]): [string, Lesson[]][] {
   for (const lesson of list) courses.set(lesson.course, [...(courses.get(lesson.course) ?? []), lesson]);
   return [...courses];
 }
+
+const activeQuestions = new Map(
+  lessons.flatMap((lesson) =>
+    lesson.questions
+      .filter((question) => !question.retired)
+      .map((question) => [question.id, { question, lesson }] as [string, { question: Question; lesson: Lesson }]),
+  ),
+);
+/** Finds a question that is still in use. Retired questions return nothing. */
+export const findQuestion = (id: string) => activeQuestions.get(id);
