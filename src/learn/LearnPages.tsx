@@ -1,8 +1,8 @@
 import { useLiveQuery } from 'dexie-react-hooks';
-import { type ReactNode, useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router';
 import { Icon } from '../app/icons';
-import { APP_NAME } from '../config';
+import { Screen } from '../app/Screen';
 import { db } from '../db/db';
 import { toggleSaved } from '../db/lessons';
 import { CardView } from '../lessons/CardView';
@@ -11,24 +11,7 @@ import type { Lesson } from '../lessons/schema';
 import '../lessons/lessons.css';
 import './learn.css';
 
-function Screen({ title, back, children }: { title: string; back?: boolean; children: ReactNode }) {
-  useEffect(() => {
-    document.title = `${title} · ${APP_NAME}`;
-    window.scrollTo(0, 0);
-  }, [title]);
-  return (
-    <main className="screen">
-      {back && (
-        <Link to="/learn" replace className="back-link">
-          <Icon name="back" /> Learn
-        </Link>
-      )}
-      <h1>{title}</h1>
-      {children}
-    </main>
-  );
-}
-
+const backToLearn = { to: '/learn', label: 'Learn' };
 const statusText = { new: 'New', 'in-progress': 'In progress', done: 'Done' };
 
 function LessonList({ list, from }: { list: readonly Lesson[]; from: string }) {
@@ -114,7 +97,7 @@ export function TopicPage() {
   if (!topic) return <Navigate to="/learn" replace />;
   const courses = groupByCourse(lessons.filter((lesson) => lesson.topic === topic.id));
   return (
-    <Screen title={topic.title} back>
+    <Screen title={topic.title} back={backToLearn}>
       {courses.length === 0 && (
         <section className="empty">
           <h2>No lessons yet</h2>
@@ -139,7 +122,7 @@ export function SavedPage() {
     return lesson && card && card.type !== 'question' ? [{ lesson, card }] : [];
   });
   return (
-    <Screen title="Saved cards" back>
+    <Screen title="Saved cards" back={backToLearn}>
       {saved && items.length === 0 && (
         <section className="empty">
           <h2>Nothing saved yet</h2>

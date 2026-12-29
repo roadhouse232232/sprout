@@ -17,6 +17,6 @@ export async function createPhone(options: Pick<BrowserContextOptions, 'timezone
       if (now) await context.clock.setFixedTime(new Date(now));
       return { page: context.pages()[0] ?? (await context.newPage()), close: () => context.close() };
     },
-    remove: () => rm(profile, { recursive: true, force: true }),
+    remove: () => rm(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 }),
   };
 }

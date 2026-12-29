@@ -20,6 +20,7 @@ const types: Record<string, string> = {
  */
 export async function startPagesServer() {
   const requests: string[] = [];
+  let release: ((file: string, body: string) => string) | undefined;
   const server = createServer(async (request, response) => {
     const path = new URL(request.url ?? '/', 'http://localhost').pathname;
     requests.push(path);
@@ -32,7 +33,7 @@ export async function startPagesServer() {
       const file = normalize(path.slice(base.length) || 'index.html');
       const body = await readFile(join('dist', file));
       response.writeHead(200, { 'content-type': types[extname(file)] ?? 'application/octet-stream' });
-      response.end(body);
+      response.end(release && /\.(html|js)$/.test(file) ? release(file, body.toString()) : body);
     } catch {
       response.writeHead(404).end('Not found');
     }
@@ -44,6 +45,10 @@ export async function startPagesServer() {
     otherAppUrl: `${origin}/other-app/`,
     base,
     requests,
+    /** Publishes a different version by changing the files as they are sent. */
+    publish(change: typeof release) {
+      release = change;
+    },
     stop: () =>
       new Promise<void>((resolve) => {
         server.close(() => resolve());

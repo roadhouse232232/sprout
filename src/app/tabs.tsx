@@ -12,7 +12,6 @@ export const tabs: readonly Tab[] = [
   {
     path: '/today',
     label: 'Today',
-    empty: { title: 'Nothing planned yet', text: 'Your suggested session will appear here.' },
     icon: (
       <>
         <circle cx="12" cy="12" r="4" />

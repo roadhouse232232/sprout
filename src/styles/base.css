@@ -60,6 +60,18 @@ h2 {
     calc(var(--safe-bottom) + 6rem) calc(var(--safe-left) + var(--space-4));
 }
 
+/* The title can take two lines beside a button without squeezing it. */
+.screen-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+.screen-title .icon-button {
+  flex: none;
+  margin-right: -10px;
+}
+
 .empty {
   display: grid;
   gap: var(--space-2);

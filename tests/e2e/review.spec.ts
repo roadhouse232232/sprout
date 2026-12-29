@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { expect, type Page, test } from '@playwright/test';
 import { startPagesServer } from './pagesServer.ts';
 import { createPhone } from './phone.ts';
+import { rows, saveSetting } from './storage.ts';
 
 const lesson = JSON.parse(readFileSync('content/lessons/business/biz-anchoring-001.json', 'utf8'));
 let site: Awaited<ReturnType<typeof startPagesServer>>;
@@ -41,24 +42,6 @@ async function answer(page: Page, right: boolean): Promise<string> {
   await expect(page.getByText(right ? 'That’s right.' : 'Not quite.')).toBeVisible();
   return question.id;
 }
-/** Reads every row of a table straight from the phone's storage. */
-const rows = (page: Page, table: string) =>
-  page.evaluate(
-    (name) =>
-      new Promise<any[]>((resolve, reject) => {
-        const open = indexedDB.open('sprout-db');
-        open.onerror = () => reject(open.error);
-        open.onsuccess = () => {
-          const request = open.result.transaction(name).objectStore(name).getAll();
-          request.onsuccess = () => {
-            open.result.close();
-            resolve(request.result);
-          };
-        };
-      }),
-    table,
-  );
-
 test('a full review over a clock-change weekend: right answers wait, a miss returns sooner', async () => {
   // Saturday 11:30 pm. New York clocks go forward early on Sunday 14 March 2027.
   const saturday = await phone.open('2027-03-13T23:30:00-05:00');
@@ -154,20 +137,7 @@ test('"I guessed" brings a right answer back sooner, and can be undone', async (
 test('the daily limit lets extra questions wait, without blame', async () => {
   const { page, close } = await phone.open('2027-01-10T09:00:00-05:00');
   await finishLesson(page);
-  await page.evaluate(
-    () =>
-      new Promise<void>((resolve) => {
-        const open = indexedDB.open('sprout-db');
-        open.onsuccess = () => {
-          const change = open.result.transaction('settings', 'readwrite');
-          change.objectStore('settings').put({ key: 'reviewLimit', value: 2 });
-          change.oncomplete = () => {
-            open.result.close();
-            resolve();
-          };
-        };
-      }),
-  );
+  await saveSetting(page, 'reviewLimit', 2);
   await openReview(page);
   await page.reload();
   await due(page, 2);

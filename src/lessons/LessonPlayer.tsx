@@ -5,6 +5,7 @@ import { FullScreen } from '../app/FullScreen';
 import { Icon } from '../app/icons';
 import { APP_NAME } from '../config';
 import { db } from '../db/db';
+import { protectStorage } from '../db/backup';
 import { finishLesson, savePlace, toggleSaved } from '../db/lessons';
 import { partCount } from '../diagrams/Diagram';
 import { CardView } from './CardView';
@@ -78,6 +79,7 @@ function Player({ lesson, start }: { lesson: Lesson; start: number }) {
   }
   async function finish() {
     await attempt(finishLesson(lesson.id, card.id));
+    void protectStorage().catch(() => false);
     close();
   }
 

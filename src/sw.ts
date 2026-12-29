@@ -18,5 +18,8 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(deleteOutdatedCaches(self.caches, [cacheNames.precache]));
 });
 
-// No skipWaiting(): a new version waits until the app is fully closed, so it can
-// never interrupt a lesson. Phase 3 adds the "Update available" button.
+// A new version waits until the app is fully closed or the person taps "Update" on
+// Today. It never takes over by itself, so it can't interrupt a lesson.
+self.addEventListener('message', (event) => {
+  if (event.data?.type === 'SKIP_WAITING') void self.skipWaiting();
+});

@@ -3,7 +3,7 @@
 Single-user learning app for the iPhone Home Screen. `BUILD_PLAN.md` is the full plan.
 Build only the current phase, then stop for the owner's check on the phone.
 
-**Current phase: 2 (quizzes and review), waiting for the owner's phone check.**
+**Current phase: 3 (backup, restore and updates), waiting for the owner's phone check.**
 
 ## Commands
 
@@ -28,6 +28,8 @@ On the owner's Mac, Node is in `~/.local/node/bin` and is not on the PATH. Start
 - `src/sw.ts`: the service worker (type checked by `tsconfig.sw.json`)
 - `content/`: topics, lessons and the ID registry
 - `src/db/`: Dexie database `sprout-db`. Never edit a shipped version; add a new one
+- `src/db/backupFile.ts`: backup file format and checks. `src/db/backup.ts`: backup, restore and reset of the database
+- `src/settings/`: Settings screen. `src/today/`: Today tab with the update and backup notices
 - `src/lessons/`: lesson format (`schema.ts`), player and card types
 - `src/diagrams/`: the ten templates, their text limits (`schema.ts`) and gallery samples
 - `src/lessons/questions/`: the four question types
@@ -71,3 +73,9 @@ Also: do not copy names, artwork, text, game designs or layouts from Imprint, Im
 - Questions are first due on the day the lesson is finished. Answers inside a lesson do not count toward the schedule.
 - The daily limit is the `reviewLimit` setting, 20 if unset. Phase 6 adds the control.
 - Card IDs are used by saved cards and saved places. Do not reuse or renumber them in a published lesson.
+- Backup files have a `format` number. When a table is added or changes shape, raise it and convert older files in `readBackup`. Old backups must always stay readable.
+- Restore and reset run in one transaction over `db.tables`, so a failure changes nothing. Reset empties the tables and leaves the app's own files in place.
+- The backup file is made before the tap on "Back up now", because iOS only opens the share sheet directly after a tap.
+- An update never installs by itself. It waits until the app is fully closed or the owner taps Update on Today.
+- Zod runs in the app for backup files, with `jitless` on because the Content Security Policy blocks generated code.
+- Settings has only backup, restore, storage and reset so far. Phase 6 adds the theme and review limit controls.

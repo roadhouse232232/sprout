@@ -5,6 +5,8 @@ import { LearnHome, SavedPage, TopicPage } from '../learn/LearnPages';
 import { LessonPage } from '../lessons/LessonPlayer';
 import { ReviewPage } from '../review/ReviewPage';
 import { ReviewSession } from '../review/ReviewSession';
+import { SettingsPage } from '../settings/SettingsPage';
+import { TodayPage } from '../today/TodayPage';
 import { type Tab, tabs } from './tabs';
 
 // The production build drops this branch, so the gallery never ships.
@@ -16,6 +18,8 @@ export function App() {
       <Route path="/lesson/:lessonId" element={<LessonPage />} />
       <Route path="/review/session" element={<ReviewSession />} />
       <Route element={<WithTabBar />}>
+        <Route path="/today" element={<TodayPage />} />
+        <Route path="/settings" element={<SettingsPage />} />
         <Route path="/review" element={<ReviewPage />} />
         <Route path="/learn" element={<LearnHome />} />
         <Route path="/learn/topic/:topicId" element={<TopicPage />} />

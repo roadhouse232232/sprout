@@ -2,6 +2,7 @@ import react from '@vitejs/plugin-react';
 import type { Plugin } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 import { defineConfig } from 'vitest/config';
+import packageJson from './package.json' with { type: 'json' };
 import { normalizeBasePath } from './src/basePath.ts';
 import { APP_DESCRIPTION, APP_NAME, THEME_COLOR } from './src/config.ts';
 
@@ -33,6 +34,7 @@ function htmlFromConfig(): Plugin {
 
 export default defineConfig({
   base,
+  define: { __APP_VERSION__: JSON.stringify(packageJson.version) },
   plugins: [
     htmlFromConfig(),
     react(),
