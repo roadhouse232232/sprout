@@ -230,14 +230,22 @@ test('Today reminds quietly, only when there is something new to back up', async
   });
 });
 
-for (const size of [17, 34]) {
-  test(`Settings and its questions fit a 375px screen with ${size}px text`, async () => {
+// Verdana is wider than the iPhone's font, and about as wide as the one on GitHub's test machines.
+for (const [size, font] of [[17, ''], [34, ''], [34, 'Verdana']] as const) {
+  test(`Settings and its questions fit a 375px screen with ${size}px text ${font}`.trim(), async () => {
     const { page, close } = await phone.open('2027-01-10T09:00:00-05:00');
     await fakeShareSheet(page);
     await page.setViewportSize({ width: 375, height: 667 });
     await makeProgress(page);
     const problems = async () => {
-      await page.evaluate((px) => document.documentElement.style.setProperty('font-size', `${px}px`), size);
+      await page.evaluate(
+        ([px, wide]) => {
+          const { style } = document.documentElement;
+          style.setProperty('font-size', `${px}px`);
+          if (wide) for (const name of ['--font-display', '--font-body']) style.setProperty(name, wide);
+        },
+        [size, font] as const,
+      );
       return page.evaluate(() =>
         [...document.querySelectorAll('main *:not([hidden])')].flatMap((el) => {
           const box = el.getBoundingClientRect();

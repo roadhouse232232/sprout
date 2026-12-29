@@ -46,7 +46,7 @@ h1 {
 }
 
 h2 {
-  font-size: var(--size-title);
+  font-size: min(var(--size-title), 11.5vw);
 }
 
 :focus-visible {
