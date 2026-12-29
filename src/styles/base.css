@@ -40,7 +40,8 @@ h2 {
 }
 
 h1 {
-  font-size: var(--size-display);
+  /* Grows with the iPhone text size until a long word would no longer fit. */
+  font-size: min(var(--size-display), 17vw);
   letter-spacing: -0.015em;
 }
 
