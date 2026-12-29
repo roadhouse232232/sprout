@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { loadSchedule } from '../review/schedule';
 import { type BackupData, BackupError, needsBackup, readBackup, writeBackup } from './backupFile';
@@ -17,6 +18,8 @@ const data: BackupData = {
   ],
   reviewLog: [{ id: 7, questionId: 'a-q2', rating: 'good', answeredAt: 5, day: '2027-01-04' }],
   settings: [{ key: 'reviewLimit', value: 12 }],
+  gameState: [{ gameId: 'grid-recall', level: 3, bestScore: 140 }],
+  gameRounds: [{ id: 4, gameId: 'grid-recall', score: 140, accuracy: 0.75, level: 3, playedAt: 6 }],
 };
 const file = await writeBackup({ createdAt: 1000, data });
 const problem = (text: string) =>
@@ -38,8 +41,17 @@ describe('backup file', () => {
     expect(Object.keys(data).sort()).toEqual(db.tables.map((table) => table.name).sort());
   });
   it('works for an empty app', async () => {
-    const empty = { lessonProgress: [], savedCards: [], reviewCards: [], reviewLog: [], settings: [] };
+    const empty = { lessonProgress: [], savedCards: [], reviewCards: [], reviewLog: [], settings: [], gameState: [], gameRounds: [] };
     expect((await readBackup(await writeBackup({ createdAt: 1, data: empty }))).data).toEqual(empty);
+  });
+  it('reads a real backup from before there were games', async () => {
+    const old = readFileSync(new URL('fixtures/backup-format-1.json', import.meta.url), 'utf8');
+    const { data: read } = await readBackup(old);
+    expect(read).toEqual({ ...JSON.parse(old).data, gameState: [], gameRounds: [] });
+    expect([read.lessonProgress.length, read.savedCards.length, read.reviewCards.length, read.reviewLog.length]).toEqual([1, 1, 3, 2]);
+    expect((await readBackup(await writeBackup({ createdAt: 1, data: read }))).data).toEqual(read);
+    expect(await problem(old.replace('"format":1', '"format":2'))).toBe('damaged');
+    expect(await problem(old.replace('"format":1', '"format":0'))).toBe('not-a-backup');
   });
   it('refuses a file cut off at any point', async () => {
     for (let length = 0; length < file.length; length += 7) {
@@ -58,7 +70,7 @@ describe('backup file', () => {
     for (const text of ['', 'hello', 'null', '[]', '{}', '{"kind":"other","format":1}']) {
       expect(await problem(text), text).toBe('not-a-backup');
     }
-    expect(await problem(changed((f) => (f.format = 2)))).toBe('newer');
+    expect(await problem(changed((f) => (f.format = 3)))).toBe('newer');
   });
   it('never hands out a backup that could not be restored', async () => {
     const broken = structuredClone(data);

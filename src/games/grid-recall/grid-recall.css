@@ -1,0 +1,42 @@
+.grid-recall {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+}
+.grid-tiles {
+  display: grid;
+  gap: 8px;
+  /* Leaves room for the words above on a small phone. */
+  width: min(100%, 420px, max(244px, 100dvh - 300px));
+}
+.grid-tile {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 2px solid color-mix(in srgb, var(--text-muted) 55%, var(--bg));
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--on-accent);
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.grid-tile[data-state='lit'],
+.grid-tile[data-state='found'] {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+.grid-tile[data-state='wrong'] {
+  border-color: var(--bad);
+  color: var(--bad);
+}
+.grid-tile[data-state='missed'] {
+  border: 3px dashed var(--accent);
+}
+.grid-tile .line-icon {
+  width: 55%;
+  height: 55%;
+  stroke-width: 2.6;
+}

@@ -3,8 +3,6 @@ import type { ReactNode } from 'react';
 export interface Tab {
   path: string;
   label: string;
-  /** Shown until the tab's own phase is built. */
-  empty?: { title: string; text: string };
   icon: ReactNode;
 }
 
@@ -34,7 +32,6 @@ export const tabs: readonly Tab[] = [
   {
     path: '/play',
     label: 'Play',
-    empty: { title: 'No games yet', text: 'Memory, focus, math and logic games will be here.' },
     icon: (
       <>
         <rect x="4" y="4" width="6.5" height="6.5" rx="1.5" />

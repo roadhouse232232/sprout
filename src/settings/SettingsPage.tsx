@@ -24,6 +24,7 @@ const contents = (data: BackupData) => [
   { label: 'Saved cards', count: data.savedCards.length },
   { label: 'Questions in review', count: data.reviewCards.length },
   { label: 'Review answers', count: data.reviewLog.length },
+  { label: 'Game rounds', count: data.gameRounds.length },
 ];
 
 interface Notice {
@@ -228,7 +229,7 @@ function ResetSection() {
           onConfirm={() => void reset()}
         >
           <p>
-            This erases your finished lessons, saved cards and review history from this phone. Only a backup file can bring
+            This erases your finished lessons, saved cards, review history and game scores from this phone. Only a backup file can bring
             them back.
           </p>
         </ConfirmDialog>

@@ -1,0 +1,59 @@
+.how-to {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding-left: 1.4em;
+  font-size: 1.2rem;
+}
+.countdown {
+  font-family: var(--font-display);
+  font-size: min(7rem, 45vw);
+  font-weight: 600;
+  line-height: 1;
+  text-align: center;
+}
+/* Always one line high or more, so the board doesn't jump. */
+.game-prompt {
+  display: grid;
+  place-items: center;
+  min-height: 2rem;
+  font-size: 1.2rem;
+  font-weight: 600;
+  text-align: center;
+}
+.game-prompt .mark {
+  font-size: inherit;
+}
+.game-status {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 var(--space-3);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.game-score {
+  font-size: 1.2rem;
+}
+.game-score strong {
+  font-family: var(--font-display);
+  font-size: min(4rem, 30vw);
+  line-height: 1;
+}
+.game-results {
+  margin: 0;
+  border-top: 1px solid var(--line);
+}
+.game-results div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.game-results dd {
+  margin: 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}

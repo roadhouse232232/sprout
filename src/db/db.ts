@@ -31,6 +31,24 @@ export interface ReviewLogEntry {
   day: Day;
 }
 
+export interface GameState {
+  gameId: string;
+  level: number;
+  bestScore: number;
+}
+
+/** One entry per finished round. */
+export interface GameRound {
+  id: number;
+  gameId: string;
+  score: number;
+  /** From 0 to 1. */
+  accuracy: number;
+  /** The level reached by the end of the round. */
+  level: number;
+  playedAt: number;
+}
+
 export interface Setting {
   key: string;
   value: unknown;
@@ -42,10 +60,12 @@ class SproutDatabase extends Dexie {
   reviewCards!: EntityTable<ReviewCard, 'questionId'>;
   reviewLog!: EntityTable<ReviewLogEntry, 'id'>;
   settings!: EntityTable<Setting, 'key'>;
+  gameState!: EntityTable<GameState, 'gameId'>;
+  gameRounds!: EntityTable<GameRound, 'id'>;
 
   constructor() {
     super(`${STORAGE_PREFIX}db`);
-    // Never edit a version that has shipped. Add this.version(2) and so on instead.
+    // Never edit a version that has shipped. Add a new version instead.
     this.version(1).stores({
       lessonProgress: 'lessonId',
       savedCards: '[lessonId+cardId], savedAt',
@@ -55,6 +75,11 @@ class SproutDatabase extends Dexie {
       reviewCards: 'questionId, dueDay',
       reviewLog: '++id, questionId, day',
       settings: 'key',
+    });
+    // Only new tables again.
+    this.version(3).stores({
+      gameState: 'gameId',
+      gameRounds: '++id, gameId, playedAt',
     });
   }
 }

@@ -3,7 +3,7 @@
 Single-user learning app for the iPhone Home Screen. `BUILD_PLAN.md` is the full plan.
 Build only the current phase, then stop for the owner's check on the phone.
 
-**Current phase: 3 (backup, restore and updates), waiting for the owner's phone check.**
+**Current phase: 4 (games). The shared engine and Grid Recall are built. The other seven games wait until the owner approves how Grid Recall feels.**
 
 ## Commands
 
@@ -40,7 +40,7 @@ On the owner's Mac, Node is in `~/.local/node/bin` and is not on the PATH. Start
 - `tests/e2e/`: Playwright tests, with a small server that behaves like GitHub Pages
 - `tests/gallery/`: layout checks for diagrams and question types at three text sizes
 - `scripts/`: lesson validator and icon maker
-- A later phase adds `src/games/`
+- `src/games/`: shared engine (`engine.ts`), round screen (`GamePage.tsx`), Play tab, the game list (`games.ts`) and one folder per game
 
 ## Rules that must not break
 
@@ -78,4 +78,9 @@ Also: do not copy names, artwork, text, game designs or layouts from Imprint, Im
 - The backup file is made before the tap on "Back up now", because iOS only opens the share sheet directly after a tap.
 - An update never installs by itself. It waits until the app is fully closed or the owner taps Update on Today.
 - Zod runs in the app for backup files, with `jitless` on because the Content Security Policy blocks generated code.
+- Backup format 2 added games. `src/db/fixtures/backup-format-1.json` is a real older backup. Keep it, and add one for each later format.
+- Game IDs are permanent, like lesson IDs: saved levels and scores use them.
+- A round is 75 seconds of playing time. Countdowns and pauses don't count, and the last puzzle can always be finished. A round closed early isn't saved.
+- Leaving the app pauses a game. Resuming always deals a new puzzle, so nobody can study a paused one.
+- `check` takes the puzzle as well as the answer: `check(puzzle, answer)`. Puzzle logic stays in a file without React, tested with 1,000 seeds per level.
 - Settings has only backup, restore, storage and reset so far. Phase 6 adds the theme and review limit controls.

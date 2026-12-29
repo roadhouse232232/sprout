@@ -36,12 +36,12 @@ async function waitForOfflineReady(page: Page) {
 test('every tab opens and survives a refresh', async ({ page }) => {
   await page.goto(site.appUrl);
   for (const name of tabNames) {
-    await page.getByRole('link', { name }).tap();
+    await page.getByRole('link', { name, exact: true }).tap();
     await expect(page.getByRole('heading', { level: 1, name })).toBeVisible();
     const response = await page.reload();
     expect(response?.status()).toBe(200);
     await expect(page.getByRole('heading', { level: 1, name })).toBeVisible();
-    await expect(page.getByRole('link', { name })).toHaveAttribute('aria-current', 'page');
+    await expect(page.getByRole('link', { name, exact: true })).toHaveAttribute('aria-current', 'page');
   }
 });
 
@@ -57,7 +57,7 @@ test('opens with no server after the app is fully closed', async () => {
   const { page, close } = await phone.open();
   await page.goto(site.appUrl);
   for (const name of tabNames) {
-    await page.getByRole('link', { name }).tap();
+    await page.getByRole('link', { name, exact: true }).tap();
     await expect(page.getByRole('heading', { level: 1, name })).toBeVisible();
   }
   await page.reload();

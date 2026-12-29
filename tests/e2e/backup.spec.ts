@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { expect, type Page, test } from '@playwright/test';
 import { startPagesServer } from './pagesServer.ts';
 import { createPhone } from './phone.ts';
-import { everything, saveSetting, tables } from './storage.ts';
+import { everything, putRow, saveSetting, tables } from './storage.ts';
 
 const lesson = JSON.parse(readFileSync('content/lessons/business/biz-anchoring-001.json', 'utf8'));
 let site: Awaited<ReturnType<typeof startPagesServer>>;
@@ -45,6 +45,8 @@ async function makeProgress(page: Page) {
   await button(page, 'Finish').tap();
   await expect(page.getByText('Done')).toBeVisible();
   await saveSetting(page, 'reviewLimit', 12);
+  await putRow(page, 'gameState', { gameId: 'grid-recall', level: 4, bestScore: 180 });
+  await putRow(page, 'gameRounds', { gameId: 'grid-recall', score: 180, accuracy: 0.8, level: 4, playedAt: 1 });
   await go(page, '/review');
   await page.getByRole('link', { name: 'Start review' }).tap();
   for (let i = 0; i < 2; i++) {
@@ -117,6 +119,22 @@ test('back up, reset, restore gives back identical data', async () => {
   await page.getByRole('link', { name: 'Start review' }).tap();
   await page.locator('.choice').first().tap();
   await expect.poll(async () => (await everything(page)).reviewLog!.length).toBe(3);
+  await close();
+});
+
+test('a backup made before there were games can still be restored', async () => {
+  const { page, close } = await phone.open('2027-01-10T09:00:00-05:00');
+  await makeProgress(page);
+  await go(page, '/settings');
+  const old = readFileSync('src/db/fixtures/backup-format-1.json', 'utf8');
+  await choose(page, old);
+  await expect(page.getByRole('dialog').getByRole('row', { name: 'Game rounds 1 0' })).toBeVisible();
+  await button(page, 'Replace').tap();
+  await expect(page.getByText('Your backup is restored.')).toBeVisible();
+  const { settings, ...restored } = await everything(page);
+  const { settings: _, ...expected } = JSON.parse(old).data;
+  expect(restored).toEqual({ ...expected, gameState: [], gameRounds: [] });
+  expect(settings!.map((item) => item.key)).toEqual([lastBackup]);
   await close();
 });
 

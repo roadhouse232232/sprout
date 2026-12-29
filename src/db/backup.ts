@@ -12,6 +12,8 @@ export function readAllData(): Promise<BackupData> {
     reviewLog: await db.reviewLog.toArray(),
     // The file has its own date, so this one would only be out of date.
     settings: await db.settings.where('key').notEqual(LAST_BACKUP).toArray(),
+    gameState: await db.gameState.toArray(),
+    gameRounds: await db.gameRounds.toArray(),
   }));
 }
 
@@ -28,6 +30,8 @@ export function restoreBackup({ createdAt, data }: Backup): Promise<void> {
     await db.reviewCards.bulkAdd(data.reviewCards);
     await db.reviewLog.bulkAdd(data.reviewLog);
     await db.settings.bulkAdd(data.settings);
+    await db.gameState.bulkAdd(data.gameState);
+    await db.gameRounds.bulkAdd(data.gameRounds);
     await recordBackup(createdAt);
   });
 }
@@ -40,16 +44,18 @@ export function resetApp(): Promise<void> {
 }
 
 export async function getBackupStatus(): Promise<{ lastBackupAt?: number; lastProgressAt?: number }> {
-  const [last, progress, saved, answer] = await Promise.all([
+  const [last, progress, saved, answer, round] = await Promise.all([
     db.settings.get(LAST_BACKUP),
     db.lessonProgress.toArray(),
     db.savedCards.orderBy('savedAt').last(),
     db.reviewLog.orderBy('id').last(),
+    db.gameRounds.orderBy('id').last(),
   ]);
   const times = [
     ...progress.map((item) => item.completedAt ?? item.startedAt),
     ...(saved ? [saved.savedAt] : []),
     ...(answer ? [answer.answeredAt] : []),
+    ...(round ? [round.playedAt] : []),
   ];
   return {
     lastBackupAt: typeof last?.value === 'number' ? last.value : undefined,

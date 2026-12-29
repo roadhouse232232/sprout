@@ -6,6 +6,8 @@ interface Props {
   /** Read by VoiceOver when the screen appears, such as "Card 3 of 12". */
   label: string;
   topic?: string;
+  /** Read by VoiceOver for the progress bar. The label is used if this is missing. */
+  progressText?: string;
   done: number;
   total: number;
   onClose: () => void;
@@ -19,7 +21,7 @@ interface Props {
 
 /** The frame shared by lessons and review. Change `label` to start a new page of it. */
 export function FullScreen(props: Props) {
-  const { label, topic, done, total, onClose, closeLabel = 'Close', action, footer, onStageClick, children } = props;
+  const { label, progressText = label, topic, done, total, onClose, closeLabel = 'Close', action, footer, onStageClick, children } = props;
   const stage = useRef<HTMLDivElement>(null);
 
   // Start at the top, and move VoiceOver to the new content.
@@ -41,7 +43,7 @@ export function FullScreen(props: Props) {
           aria-valuemin={0}
           aria-valuemax={total}
           aria-valuenow={done}
-          aria-valuetext={label}
+          aria-valuetext={progressText}
         >
           <div style={{ width: `${(100 * done) / total}%` }} />
         </div>
