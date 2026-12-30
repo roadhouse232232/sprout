@@ -1,0 +1,51 @@
+.line-shown,
+.line-choices {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  width: min(100%, 400px);
+}
+.line-shown {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.line-shown li {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  padding: 8px;
+}
+.line-next {
+  border: 2px dashed var(--accent);
+  border-radius: 12px;
+  color: var(--accent);
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1;
+}
+.line-choices {
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--line);
+}
+.line-choices .game-choice {
+  min-width: 0;
+}
+.line-figure {
+  display: grid;
+  gap: 6px;
+  width: min(100%, 52px);
+}
+.line-dots {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+  height: 8px;
+}
+.line-dots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}

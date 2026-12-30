@@ -1,0 +1,11 @@
+.odd-grid {
+  display: grid;
+  gap: 8px;
+  /* Leaves room for the words above on a small phone. */
+  width: min(100%, 420px, max(252px, 100dvh - 300px));
+}
+.odd-grid .game-choice {
+  min-width: 0;
+  aspect-ratio: 1;
+  padding: 14%;
+}

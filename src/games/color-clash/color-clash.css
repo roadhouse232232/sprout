@@ -1,0 +1,26 @@
+.clash-card {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: min(180px, 26dvh);
+  /* Keeps the card in view when it's empty in dark mode. */
+  border: 2px solid var(--line);
+  border-radius: 20px;
+  font-size: min(4.2rem, 19vw);
+  font-weight: 800;
+  line-height: 1;
+}
+.clash-choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  width: 100%;
+}
+.clash-choices .game-choice {
+  min-height: 58px;
+  font-size: min(1.2rem, 8vw);
+}
+/* An odd one out at the end gets the whole row. */
+.clash-choices .game-choice:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}

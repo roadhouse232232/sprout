@@ -1,0 +1,83 @@
+.balance-ask {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.scales {
+  --tilt: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.scale {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  flex: 0 1 calc(50% - 6px);
+  min-width: 0;
+  max-width: 200px;
+  padding: 16px 6px 6px;
+  border-radius: 14px;
+  background: var(--surface);
+}
+.pan {
+  display: grid;
+  align-items: end;
+  height: 48px;
+}
+.pan-items {
+  display: flex;
+  justify-content: center;
+  gap: 2px;
+  padding-bottom: 3px;
+  border-bottom: 4px solid var(--text-muted);
+  border-radius: 2px;
+  margin: 0 3px;
+}
+.pan-items .shape {
+  flex: 0 1 28px;
+  width: auto;
+  min-width: 0;
+  height: 28px;
+}
+.scale[data-heavier='left'] .pan:first-child,
+.scale[data-heavier='right'] .pan:nth-child(2) {
+  transform: translateY(var(--tilt));
+}
+.scale[data-heavier='left'] .pan:nth-child(2),
+.scale[data-heavier='right'] .pan:first-child {
+  transform: translateY(calc(-1 * var(--tilt)));
+}
+.scale-beam {
+  grid-column: 1 / -1;
+  width: 100%;
+  overflow: visible;
+  fill: var(--text-muted);
+}
+.beam {
+  stroke: var(--text-muted);
+  stroke-width: 4;
+  stroke-linecap: round;
+  transform-origin: 60px 9px;
+}
+.scale[data-heavier='left'] .beam {
+  transform: rotate(-11deg);
+}
+.scale[data-heavier='right'] .beam {
+  transform: rotate(11deg);
+}
+.balance-choices {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+}
+.balance-choices .game-choice {
+  flex: 0 1 68px;
+  aspect-ratio: 1;
+  padding: 10px;
+}

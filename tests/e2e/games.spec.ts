@@ -60,7 +60,7 @@ test('a full round offline: how-to, levels, results, and a saved score', async (
   const { page, close } = await phone.open();
   await page.clock.install();
   await go(page, '/play');
-  await expect(page.getByText('Not played yet')).toBeVisible();
+  await expect(page.getByText('Not played yet')).toHaveCount(8);
   await page.getByRole('link', { name: 'Grid Recall' }).tap();
   await expect(page.getByRole('heading', { name: 'How to play' })).toBeVisible();
   await button(page, 'Start').tap();
@@ -105,7 +105,7 @@ test('a round starts at the saved level and can beat the best score', async () =
   const { page, close } = await phone.open();
   await page.clock.install();
   await go(page, '/play');
-  await expect(page.getByText('Not played yet')).toBeVisible();
+  await expect(page.getByText('Not played yet')).toHaveCount(8);
   await putRow(page, 'gameState', { gameId: 'grid-recall', level: 7, bestScore: 60 });
   await page.reload();
   await page.getByText('Level 7 · Best score 60').tap();
@@ -157,7 +157,7 @@ test('leaving the app pauses the game, and coming back does not restart it', asy
   await expect(page.getByRole('heading', { name: 'Paused' })).toBeVisible();
   // Closing is one tap, and an unfinished round isn't saved.
   await button(page, 'Close game').tap();
-  await expect(page.getByText('Not played yet')).toBeVisible();
+  await expect(page.getByText('Not played yet')).toHaveCount(8);
   expect(await rows(page, 'gameRounds')).toEqual([]);
   await close();
 });
@@ -193,7 +193,7 @@ test('a phone with Phase 3 progress keeps it and gains games', async () => {
     old,
   );
   await go(page, '/play');
-  await expect(page.getByText('Not played yet')).toBeVisible();
+  await expect(page.getByText('Not played yet')).toHaveCount(8);
   for (const [table, row] of Object.entries(old)) expect(await rows(page, table), table).toEqual([row]);
   expect(await rows(page, 'gameState')).toEqual([]);
   await close();
@@ -227,7 +227,7 @@ for (const [size, font] of [[17, ''], [34, ''], [34, 'Verdana']] as const) {
       );
     };
     await go(page, '/play');
-    await expect(page.getByText('Not played yet')).toBeVisible();
+    await expect(page.getByText('Not played yet')).toHaveCount(8);
     expect(await problems()).toEqual([]);
     await page.getByRole('link', { name: 'Grid Recall' }).tap();
     await expect(button(page, 'Start')).toBeVisible();

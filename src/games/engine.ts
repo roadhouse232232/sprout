@@ -23,6 +23,8 @@ export interface Game<Puzzle, Answer> {
   generate: (level: number, seed: number) => Puzzle;
   check: (puzzle: Puzzle, answer: Answer) => boolean;
   score: (result: readonly PuzzleResult[]) => number;
+  /** How long the answer stays on screen before the next puzzle. The defaults suit most games. */
+  pauseMs?: { right?: number; wrong?: number };
   Play: ComponentType<PlayProps<Puzzle, Answer>>;
 }
 

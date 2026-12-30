@@ -1,0 +1,58 @@
+.make-target {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0 0.5rem;
+  font-size: 1.2rem;
+}
+.make-target strong {
+  font-family: var(--font-display);
+  font-size: min(3.4rem, 90px);
+  line-height: 1;
+}
+.make-tiles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  width: min(100%, 340px);
+}
+.make-tiles > * {
+  height: clamp(52px, (100dvh - 460px) / 2, 88px);
+}
+.make-tiles .game-choice {
+  padding: 0;
+  font-size: min(1.8rem, 44px);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.make-gap {
+  border: 2px dashed var(--line);
+  border-radius: 12px;
+}
+.make-ops {
+  display: flex;
+  gap: 10px;
+}
+.make-ops .game-choice {
+  width: 58px;
+  height: 52px;
+  padding: 0;
+  font-size: 30px;
+  line-height: 1;
+}
+.make-ops .game-choice:disabled {
+  opacity: 0.45;
+}
+.make-tiles [aria-pressed='true'],
+.make-ops [aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.make-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}

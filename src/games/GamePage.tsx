@@ -99,9 +99,10 @@ function GameRounds({ game, saved }: { game: Game<any, any>; saved: GameState | 
   latestGoNext.current = goNext;
   useEffect(() => {
     if (phase !== 'playing' || right === undefined) return;
-    const timer = setTimeout(() => latestGoNext.current(), right ? RIGHT_PAUSE_MS : WRONG_PAUSE_MS);
+    const { right: rightMs = RIGHT_PAUSE_MS, wrong: wrongMs = WRONG_PAUSE_MS } = game.pauseMs ?? {};
+    const timer = setTimeout(() => latestGoNext.current(), right ? rightMs : wrongMs);
     return () => clearTimeout(timer);
-  }, [phase, right]);
+  }, [game, phase, right]);
 
   function onAnswer(answer: unknown) {
     if (!puzzle || right !== undefined) return;

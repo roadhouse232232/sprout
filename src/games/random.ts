@@ -18,3 +18,19 @@ export function pickNumbers(count: number, size: number, random: () => number): 
   }
   return all.slice(0, count).sort((a, b) => a - b);
 }
+
+/** A whole number from `min` to `max`, both included. */
+export const between = (min: number, max: number, random: () => number): number =>
+  min + Math.floor(random() * (max - min + 1));
+
+export const pickOne = <T>(list: readonly T[], random: () => number): T => list[Math.floor(random() * list.length)]!;
+
+/** A new list in random order. */
+export function shuffle<T>(list: readonly T[], random: () => number): T[] {
+  const all = [...list];
+  for (let i = all.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1));
+    [all[i], all[j]] = [all[j]!, all[i]!];
+  }
+  return all;
+}

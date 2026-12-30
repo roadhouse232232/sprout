@@ -3,7 +3,7 @@
 Single-user learning app for the iPhone Home Screen. `BUILD_PLAN.md` is the full plan.
 Build only the current phase, then stop for the owner's check on the phone.
 
-**Current phase: 4 (games). The shared engine and Grid Recall are built. The other seven games wait until the owner approves how Grid Recall feels.**
+**Current phase: 4 (games). All eight games are built. Phase 5 waits until the owner has checked them on the phone.**
 
 ## Commands
 
@@ -40,7 +40,7 @@ On the owner's Mac, Node is in `~/.local/node/bin` and is not on the PATH. Start
 - `tests/e2e/`: Playwright tests, with a small server that behaves like GitHub Pages
 - `tests/gallery/`: layout checks for diagrams and question types at three text sizes
 - `scripts/`: lesson validator and icon maker
-- `src/games/`: shared engine (`engine.ts`), round screen (`GamePage.tsx`), Play tab, the game list (`games.ts`) and one folder per game
+- `src/games/`: shared engine (`engine.ts`), round screen (`GamePage.tsx`), Play tab, the game list (`games.ts`), shared shapes and buttons, and one folder per game
 
 ## Rules that must not break
 
@@ -83,4 +83,9 @@ Also: do not copy names, artwork, text, game designs or layouts from Imprint, Im
 - A round is 75 seconds of playing time. Countdowns and pauses don't count, and the last puzzle can always be finished. A round closed early isn't saved.
 - Leaving the app pauses a game. Resuming always deals a new puzzle, so nobody can study a paused one.
 - `check` takes the puzzle as well as the answer: `check(puzzle, answer)`. Puzzle logic stays in a file without React, tested with 1,000 seeds per level.
+- A Look Back puzzle is a short run of symbols, and the whole run has to be right. That keeps one answer per puzzle, as the engine expects.
+- Color Clash inks are always drawn on the same dark card. A test checks they stay apart for each kind of color blindness, so run it after changing one.
+- Make the Number accepts every way to reach the target. A wrong total can be undone, so only Skip counts as a miss.
+- Next in Line shows seven figures so that every pattern of up to four steps can be seen repeating. The test checks that every way to read it gives the same answer.
+- Buttons that need fast tapping use `useFastTap`. Don't use it where the screen scrolls at the usual text size, because starting a scroll would count as a tap.
 - Settings has only backup, restore, storage and reset so far. Phase 6 adds the theme and review limit controls.

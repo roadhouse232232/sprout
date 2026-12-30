@@ -1,0 +1,48 @@
+.look-symbol,
+.look-trail {
+  height: min(190px, 28dvh);
+}
+.look-symbol {
+  aspect-ratio: 1;
+  padding: 22px;
+  border: 2px solid var(--line);
+  border-radius: 24px;
+  background: var(--surface);
+  color: var(--accent);
+}
+.look-trail {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--text-muted);
+}
+.look-trail li {
+  flex: 0 1 72px;
+  padding: 8px;
+  border: 2px solid transparent;
+  border-radius: 12px;
+}
+.look-trail li[data-compare] {
+  border-color: var(--bad);
+  color: var(--accent);
+}
+.look-count {
+  text-align: center;
+}
+.look-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  width: 100%;
+}
+.look-buttons .button {
+  flex: 1 1 40%;
+  min-height: 64px;
+  user-select: none;
+  -webkit-user-select: none;
+}
