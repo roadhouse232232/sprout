@@ -1,0 +1,213 @@
+{
+  "schemaVersion": 1,
+  "id": "biz-breakeven-001",
+  "topic": "business",
+  "course": "Money basics",
+  "title": "How many sales until you break even?",
+  "minutes": 3,
+  "tags": [
+    "money",
+    "pricing",
+    "costs"
+  ],
+  "cards": [
+    {
+      "id": "c1",
+      "type": "hook",
+      "text": "You start selling candles. In the first month you sell 40 and take in $800. Did you make money?"
+    },
+    {
+      "id": "c2",
+      "type": "example",
+      "title": "Two kinds of cost",
+      "text": "Say your studio and insurance cost $600 a month, however many candles you sell. Each candle also uses $8 of wax, wick and jar. You charge $20."
+    },
+    {
+      "id": "c3",
+      "type": "diagram",
+      "template": "compare",
+      "title": "Sort your costs first",
+      "alt": "Fixed costs, such as rent and insurance, stay the same however much you sell. Variable costs, such as wax and jars, are paid again for every item.",
+      "data": {
+        "left": {
+          "title": "Fixed",
+          "text": "Rent, insurance. The same however much you sell."
+        },
+        "right": {
+          "title": "Variable",
+          "text": "Wax, jars. Paid again for every candle."
+        }
+      }
+    },
+    {
+      "id": "c4",
+      "type": "idea",
+      "title": "What each sale adds",
+      "text": "Of each $20, $8 goes straight to materials. The $12 left is called the contribution margin. It pays off the $600 first. Only after that does it become profit."
+    },
+    {
+      "id": "c5",
+      "type": "diagram",
+      "template": "steps",
+      "reveal": true,
+      "title": "Find your break-even point",
+      "alt": "Three steps. The gap is 20 dollars minus 8, or 12 dollars per candle. Divide 600 dollars of fixed costs by 12 to get 50 candles. Selling 40 leaves you 10 short, a loss of 120 dollars.",
+      "data": {
+        "items": [
+          {
+            "title": "Find the gap",
+            "text": "$20 − $8 = $12 per candle"
+          },
+          {
+            "title": "Divide fixed costs by it",
+            "text": "$600 ÷ $12 = 50 candles"
+          },
+          {
+            "title": "Compare with your sales",
+            "text": "40 sold is 10 short, so you lost $120."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c6",
+      "type": "question",
+      "questionId": "biz-breakeven-001-q1"
+    },
+    {
+      "id": "c7",
+      "type": "diagram",
+      "template": "bars",
+      "title": "Candles needed at each price",
+      "alt": "Bar chart of candles needed to break even. At a price of 18 dollars, 60. At 20 dollars, 50. At 23 dollars, 40.",
+      "data": {
+        "items": [
+          {
+            "label": "Price $18",
+            "value": 60
+          },
+          {
+            "label": "Price $20",
+            "value": 50
+          },
+          {
+            "label": "Price $23",
+            "value": 40
+          }
+        ]
+      }
+    },
+    {
+      "id": "c8",
+      "type": "idea",
+      "title": "Discounts cost more than they look",
+      "text": "Going from $20 to $18 is 10% off. But your gap shrinks from $12 to $10, so you need 60 candles instead of 50. That is 20% more sales just to break even."
+    },
+    {
+      "id": "c9",
+      "type": "idea",
+      "title": "What the math leaves out",
+      "text": "It assumes your price and costs stay the same. It can’t tell you whether people will still buy after a price rise. Treat it as an estimate, and add a little, say 10%, for surprises."
+    },
+    {
+      "id": "c10",
+      "type": "question",
+      "questionId": "biz-breakeven-001-q2"
+    },
+    {
+      "id": "c11",
+      "type": "question",
+      "questionId": "biz-breakeven-001-q3"
+    },
+    {
+      "id": "c12",
+      "type": "recap",
+      "takeaway": "Divide fixed costs by what each sale adds after its own costs. That is how many sales you need before you earn anything.",
+      "action": "Pick something you sell, or a business you know. Estimate its break-even point in three lines."
+    }
+  ],
+  "questions": [
+    {
+      "id": "biz-breakeven-001-q1",
+      "type": "single",
+      "prompt": "A food cart sells lunches for $9. Each one uses $4 of food. Fixed costs are $500 a month. How many lunches does it take to break even?",
+      "options": [
+        {
+          "id": "a",
+          "text": "100 lunches"
+        },
+        {
+          "id": "b",
+          "text": "56 lunches"
+        },
+        {
+          "id": "c",
+          "text": "125 lunches"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Each lunch adds $9 − $4 = $5. Then $500 ÷ $5 = 100. Dividing by the full $9 price forgets the cost of the food.",
+      "retired": false
+    },
+    {
+      "id": "biz-breakeven-001-q2",
+      "type": "single",
+      "prompt": "A shop raises its price, and its break-even point drops from 50 sales to 40. What does that not tell the owner?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Whether enough people will buy at the new price"
+        },
+        {
+          "id": "b",
+          "text": "Whether each sale now adds more than before"
+        },
+        {
+          "id": "c",
+          "text": "Whether fewer sales are needed to cover fixed costs"
+        }
+      ],
+      "answer": "a",
+      "explanation": "A higher price means each sale adds more, so fewer are needed. Whether customers accept the price is a separate question.",
+      "retired": false
+    },
+    {
+      "id": "biz-breakeven-001-q3",
+      "type": "match",
+      "prompt": "Match each term to what it means for a candle maker.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "Fixed cost",
+          "right": "Studio rent, the same every month"
+        },
+        {
+          "id": "b",
+          "left": "Variable cost",
+          "right": "Wax and a jar for each candle"
+        },
+        {
+          "id": "c",
+          "left": "Contribution margin",
+          "right": "What is left of the price after materials"
+        }
+      ],
+      "explanation": "Sorting costs this way comes first. The break-even point is fixed costs divided by the contribution margin per item.",
+      "retired": false
+    }
+  ],
+  "sources": [
+    {
+      "title": "U.S. Small Business Administration, Break-even point",
+      "url": "https://www.sba.gov/business-guide/plan-your-business/calculate-your-startup-costs/break-even-point"
+    },
+    {
+      "title": "OpenStax, Principles of Accounting, Volume 2, 3.2 Calculate a Break-Even Point in Units and Dollars",
+      "url": "https://openstax.org/books/principles-managerial-accounting/pages/3-2-calculate-a-break-even-point-in-units-and-dollars"
+    },
+    {
+      "title": "OpenStax, Principles of Accounting, Volume 2, 3.3 Perform Break-Even Sensitivity Analysis",
+      "url": "https://openstax.org/books/principles-managerial-accounting/pages/3-3-perform-break-even-sensitivity-analysis-for-a-single-product-under-changing-business-situations"
+    }
+  ]
+}

@@ -1,0 +1,198 @@
+{
+  "schemaVersion": 1,
+  "id": "biz-decoy-001",
+  "topic": "business",
+  "course": "Pricing basics",
+  "title": "The option nobody should pick",
+  "minutes": 3,
+  "tags": [
+    "pricing",
+    "bias",
+    "choices"
+  ],
+  "cards": [
+    {
+      "id": "c1",
+      "type": "hook",
+      "text": "A store adds a TV that almost nobody should want. Could it change which of the other TVs you choose?"
+    },
+    {
+      "id": "c2",
+      "type": "example",
+      "title": "The extra television",
+      "text": "In a 2014 study, people chose between a $503 TV rated 8.0 for picture quality and a $350 TV rated 5.5. Others also saw a $339 TV rated 3.5. It was barely cheaper and much worse."
+    },
+    {
+      "id": "c3",
+      "type": "diagram",
+      "template": "bars",
+      "title": "Who chose the $350 TV?",
+      "alt": "Bar chart. With two TVs to choose from, 33 percent chose the 350 dollar one. When the worse 339 dollar TV was added, 57 percent did.",
+      "data": {
+        "suffix": "%",
+        "items": [
+          {
+            "label": "Two TVs",
+            "value": 33
+          },
+          {
+            "label": "Worse TV added",
+            "value": 57
+          }
+        ]
+      }
+    },
+    {
+      "id": "c4",
+      "type": "idea",
+      "title": "This is the decoy effect",
+      "text": "A decoy is similar to one option but worse. One explanation is that it makes the better twin easy to justify. You may not know which TV is best, but you know it beats that one."
+    },
+    {
+      "id": "c5",
+      "type": "question",
+      "questionId": "biz-decoy-001-q1"
+    },
+    {
+      "id": "c6",
+      "type": "diagram",
+      "template": "compare",
+      "title": "Same TVs, shown two ways",
+      "alt": "When picture quality was a number, adding the worse TV raised the 350 dollar TV’s share from 33 to 57 percent. When quality was shown as a photo, there was no boost. Its share went from 53 to 35 percent.",
+      "data": {
+        "left": {
+          "title": "Quality as a number",
+          "text": "The decoy helped: 33% rose to 57%."
+        },
+        "right": {
+          "title": "Quality as a photo",
+          "text": "No boost: 53% went down to 35%."
+        }
+      }
+    },
+    {
+      "id": "c7",
+      "type": "idea",
+      "title": "The effect is disputed",
+      "text": "The same paper ran 19 tests with things people could see or taste, such as hotel photos and drinks. None showed the effect. The researchers who first reported it replied that it holds under the original conditions."
+    },
+    {
+      "id": "c8",
+      "type": "example",
+      "title": "What about real sales?",
+      "text": "A study of an online diamond store estimated that decoys raised gross profit by 14.3%. A 2024 trial found higher sales for mid-sized online sellers, but no clear change for small or large ones."
+    },
+    {
+      "id": "c9",
+      "type": "diagram",
+      "template": "steps",
+      "reveal": true,
+      "title": "How to check a menu of options",
+      "alt": "Three steps. Look for two options that are nearly the same. Check if one is clearly worse. Cover it up and choose again.",
+      "data": {
+        "items": [
+          {
+            "title": "Look for twins",
+            "text": "Which two options are nearly the same?"
+          },
+          {
+            "title": "Find the weaker one",
+            "text": "Is it worse, for about the same price?"
+          },
+          {
+            "title": "Cover it up",
+            "text": "Would you still make the same choice?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c10",
+      "type": "question",
+      "questionId": "biz-decoy-001-q2"
+    },
+    {
+      "id": "c11",
+      "type": "question",
+      "questionId": "biz-decoy-001-q3"
+    },
+    {
+      "id": "c12",
+      "type": "recap",
+      "takeaway": "A worse option can make its neighbor look better, mostly when you compare numbers. How much this matters in real shops is still debated.",
+      "action": "Next time you compare three plans, cover any that is clearly worse than another. See if your choice changes."
+    }
+  ],
+  "questions": [
+    {
+      "id": "biz-decoy-001-q1",
+      "type": "single",
+      "prompt": "A café sells a small coffee for $3 and a large for $5. Which extra option would be a decoy for the large?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A cup slightly smaller than the large, also for $5"
+        },
+        {
+          "id": "b",
+          "text": "A cup slightly larger than the small, also for $3"
+        },
+        {
+          "id": "c",
+          "text": "A cup twice the size of the large, for $9"
+        }
+      ],
+      "answer": "a",
+      "explanation": "A decoy is like the option it helps, but worse. A smaller cup at the same price makes the large look like the better buy.",
+      "retired": false
+    },
+    {
+      "id": "biz-decoy-001-q2",
+      "type": "truefalse",
+      "prompt": "Adding a worse option reliably pushes people toward the similar, better one.",
+      "answer": false,
+      "explanation": "In one paper it worked when quality was a number, but not in 19 tests with photos, tastes and familiar products. Some studies of real sales do find it.",
+      "retired": false
+    },
+    {
+      "id": "biz-decoy-001-q3",
+      "type": "single",
+      "prompt": "Three phone plans are on offer, and one is clearly worse than its neighbor. What is the best way to choose?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Set it aside and compare the other two on your needs"
+        },
+        {
+          "id": "b",
+          "text": "Take its neighbor, since that one is clearly better"
+        },
+        {
+          "id": "c",
+          "text": "Take the cheapest, since the others are there to mislead"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Beating a bad option doesn’t make a plan right for you. Compare the real contenders with what you need.",
+      "retired": false
+    }
+  ],
+  "sources": [
+    {
+      "title": "Frederick, Lee and Baskin (2014), The Limits of Attraction",
+      "url": "https://marketing.wharton.upenn.edu/wp-content/uploads/2016/10/The-Limits-of-Attraction.pdf"
+    },
+    {
+      "title": "Huber, Payne and Puto (2014), Let’s Be Honest About the Attraction Effect",
+      "url": "https://people.duke.edu/~jch8/bio/Papers/HuberPaynePutoJMR%202014.pdf"
+    },
+    {
+      "title": "Wu and Cosguner, Profiting from the Decoy Effect: A Case Study of the Online Diamond Marketplace",
+      "url": "https://chunhuawu.pages.dev/research/diamond-pricing"
+    },
+    {
+      "title": "Kato, Hashimoto and Hoshino (2024), Empirical Validation of the Attraction Effect Using Randomized Field Experiments",
+      "url": "https://www.rieb.kobe-u.ac.jp/academic/ra/dp/English/DP2024-33.pdf"
+    }
+  ]
+}

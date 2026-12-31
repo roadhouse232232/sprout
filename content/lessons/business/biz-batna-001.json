@@ -1,0 +1,214 @@
+{
+  "schemaVersion": 1,
+  "id": "biz-batna-001",
+  "topic": "business",
+  "course": "Negotiation basics",
+  "title": "Know your plan B before you bargain",
+  "minutes": 3,
+  "tags": [
+    "negotiation",
+    "decisions"
+  ],
+  "cards": [
+    {
+      "id": "c1",
+      "type": "hook",
+      "text": "Your landlord offers to renew your lease at $1,900 a month. Is that a good deal? The number alone can’t tell you."
+    },
+    {
+      "id": "c2",
+      "type": "idea",
+      "title": "Your plan B sets the bar",
+      "text": "What will you do if you can’t agree? The best of those options is your BATNA: best alternative to a negotiated agreement. The idea comes from the book Getting to Yes, by Roger Fisher, William Ury and Bruce Patton."
+    },
+    {
+      "id": "c3",
+      "type": "diagram",
+      "template": "steps",
+      "reveal": true,
+      "title": "From plan B to a limit",
+      "alt": "Three steps. List what you could really do if talks fail. Pick the best one, which is your BATNA. Set your walk-away point, where a deal and plan B are equally good.",
+      "data": {
+        "items": [
+          {
+            "title": "List your options",
+            "text": "What could you really do if talks fail?"
+          },
+          {
+            "title": "Pick the best one",
+            "text": "That is your BATNA."
+          },
+          {
+            "title": "Set your walk-away",
+            "text": "The point where a deal and plan B are equally good."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c4",
+      "type": "example",
+      "title": "Back to the apartment",
+      "text": "Say a similar place costs $1,800, and moving costs $600. Over a year, that adds $50 a month. If the homes are otherwise equal, your walk-away point is $1,850. An offer of $1,900 is too high."
+    },
+    {
+      "id": "c5",
+      "type": "question",
+      "questionId": "biz-batna-001-q1"
+    },
+    {
+      "id": "c6",
+      "type": "idea",
+      "title": "They have a limit too",
+      "text": "Say your landlord would take $1,700 rather than look for a new tenant. Then any rent between $1,700 and $1,850 beats plan B for both of you. This overlap is the zone of possible agreement."
+    },
+    {
+      "id": "c7",
+      "type": "diagram",
+      "template": "scale",
+      "title": "Where a deal can happen",
+      "alt": "A line from 1,600 to 2,000 dollars. The landlord’s lowest is 1,700. Your highest is 1,850. Any rent between those two works for both sides.",
+      "data": {
+        "min": "$1,600",
+        "max": "$2,000",
+        "markers": [
+          {
+            "at": 25,
+            "label": "Their lowest: $1,700"
+          },
+          {
+            "at": 62.5,
+            "label": "Your highest: $1,850"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c8",
+      "type": "idea",
+      "title": "Having a plan B helps",
+      "text": "A 1996 study found that negotiators with an alternative got better results for themselves. There was a cost: when they also had a set goal or high confidence, more talks ended without a deal."
+    },
+    {
+      "id": "c9",
+      "type": "diagram",
+      "template": "compare",
+      "title": "Check that plan B is real",
+      "alt": "An example from Harvard’s Program on Negotiation. A rival insurance policy looked 30 percent cheaper. On closer reading its coverage was worse, so staying was the better choice.",
+      "data": {
+        "left": {
+          "title": "At first glance",
+          "text": "A rival insurer costs 30% less."
+        },
+        "right": {
+          "title": "After reading closely",
+          "text": "It covers less, so staying is better."
+        }
+      }
+    },
+    {
+      "id": "c10",
+      "type": "question",
+      "questionId": "biz-batna-001-q2"
+    },
+    {
+      "id": "c11",
+      "type": "question",
+      "questionId": "biz-batna-001-q3"
+    },
+    {
+      "id": "c12",
+      "type": "recap",
+      "takeaway": "Judge an offer against what you would do without it, not against the first number you hear.",
+      "action": "Before your next negotiation, write down your plan B and your walk-away point. Then look for one way to improve plan B."
+    }
+  ],
+  "questions": [
+    {
+      "id": "biz-batna-001-q1",
+      "type": "single",
+      "prompt": "You are selling a bike. A shop will pay you $300 for it today. A neighbor offers $280, also today. All else is equal. What should you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Turn down $280 unless the neighbor goes above $300"
+        },
+        {
+          "id": "b",
+          "text": "Take $280, because it is close enough to $300"
+        },
+        {
+          "id": "c",
+          "text": "Refuse anything under $400, to leave room to bargain"
+        }
+      ],
+      "answer": "a",
+      "explanation": "The shop is your plan B, so $300 is your limit. A lower offer leaves you worse off, but anything above $300 is a gain.",
+      "retired": false
+    },
+    {
+      "id": "biz-batna-001-q2",
+      "type": "match",
+      "prompt": "Match each idea to its meaning.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "BATNA",
+          "right": "What you will do if there is no deal"
+        },
+        {
+          "id": "b",
+          "left": "Walk-away point",
+          "right": "The worst deal you would still accept"
+        },
+        {
+          "id": "c",
+          "left": "Zone of possible agreement",
+          "right": "All the deals both sides would accept"
+        }
+      ],
+      "explanation": "Your BATNA sets your walk-away point. Two walk-away points that overlap create the zone where a deal can happen.",
+      "retired": false
+    },
+    {
+      "id": "biz-batna-001-q3",
+      "type": "single",
+      "prompt": "A seller won’t go below $2,500, because another buyer will pay that. Your own limit is $2,200. What makes sense?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Walk away, unless one of the limits changes"
+        },
+        {
+          "id": "b",
+          "text": "Meet in the middle, at $2,350"
+        },
+        {
+          "id": "c",
+          "text": "Pay $2,500, so the talks weren’t wasted"
+        }
+      ],
+      "answer": "a",
+      "explanation": "The limits don’t overlap. Any price would leave at least one of you worse off than your plan B.",
+      "retired": false
+    }
+  ],
+  "sources": [
+    {
+      "title": "Program on Negotiation, Harvard Law School, What is BATNA?",
+      "url": "https://www.pon.harvard.edu/daily/batna/translate-your-batna-to-the-current-deal/"
+    },
+    {
+      "title": "Program on Negotiation, Harvard Law School, Take Your BATNA to the Next Level",
+      "url": "https://www.pon.harvard.edu/daily/batna/take-your-batna-to-the-next-level/"
+    },
+    {
+      "title": "Program on Negotiation, Harvard Law School, What is Distributive Negotiation?",
+      "url": "https://www.pon.harvard.edu/daily/dealmaking-daily/what-is-distributive-negotiation-strategies/"
+    },
+    {
+      "title": "Brett, Pinkley and Jackofsky (1996), Alternatives to Having a BATNA in Dyadic Negotiation",
+      "url": "https://emerald.com/insight/content/doi/10.1108/eb022778/full/html"
+    }
+  ]
+}

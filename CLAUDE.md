@@ -3,7 +3,7 @@
 Single-user learning app for the iPhone Home Screen. `BUILD_PLAN.md` is the full plan.
 Build only the current phase, then stop for the owner's check on the phone.
 
-**Current phase: 4 (games). All eight games are built. Phase 5 waits until the owner has checked them on the phone.**
+**Current phase: 5 (starter library). The `new-lessons` skill and three business lessons are written. The other three topics wait until the owner approves these.**
 
 ## Commands
 
@@ -27,6 +27,7 @@ On the owner's Mac, Node is in `~/.local/node/bin` and is not on the PATH. Start
 - `src/offline/`: service worker registration and cache cleanup
 - `src/sw.ts`: the service worker (type checked by `tsconfig.sw.json`)
 - `content/`: topics, lessons and the ID registry
+- `.claude/skills/new-lessons/`: how to research, write and check lessons. Use it for every new lesson
 - `src/db/`: Dexie database `sprout-db`. Never edit a shipped version; add a new one
 - `src/db/backupFile.ts`: backup file format and checks. `src/db/backup.ts`: backup, restore and reset of the database
 - `src/settings/`: Settings screen. `src/today/`: Today tab with the update and backup notices
